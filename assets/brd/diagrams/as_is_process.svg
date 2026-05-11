@@ -1,0 +1,172 @@
+<svg class="bpmn-svg" xmlns="http://www.w3.org/2000/svg" width="1800" height="800" viewBox="41 50 1800 800" role="img" aria-label="Page-2">
+<metadata>&lt;diagram id=&quot;Fu7CGFByxRQnVK7eb79L&quot; name=&quot;Page-2&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1835&quot; dy=&quot;1180&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1920&quot; pageHeight=&quot;1200&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; parent=&quot;1&quot; style=&quot;swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=20;horizontalStack=0;html=1;&quot; value=&quot;AS&amp;amp;nbsp; IS CHECK IN FLOW&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;720&quot; width=&quot;1720&quot; x=&quot;81&quot; y=&quot;90&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; style=&quot;swimlane;startSize=40;horizontal=0;html=1;align=center;&quot; value=&quot;&amp;lt;div style=&amp;quot;&amp;quot;&amp;gt;&amp;lt;span style=&amp;quot;color: light-dark(rgb(24, 32, 51), rgb(204, 211, 228)); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &amp;amp;quot;Segoe UI&amp;amp;quot;, sans-serif; background-color: transparent;&amp;quot;&amp;gt;&amp;lt;font style=&amp;quot;font-size: 14px;&amp;quot;&amp;gt;Event Operations&amp;lt;br&amp;gt;Team&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;1720&quot; y=&quot;20&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-13&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-1&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-2&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Collect attendee data&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;150&quot; x=&quot;139.00337402343746&quot; y=&quot;20.003312988281266&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-14&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-2&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-3&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-2&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Maintain spreadsheet&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;160&quot; x=&quot;329.00337402343746&quot; y=&quot;20.003312988281266&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-15&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-3&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-4&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-3&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Prepare ticket info manually&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;170&quot; x=&quot;529.0033740234375&quot; y=&quot;20.003312988281266&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-4&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-26&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Send confirmation manually&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;175&quot; x=&quot;739.0033740234375&quot; y=&quot;20.003312988281266&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-27&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; style=&quot;swimlane;startSize=40;horizontal=0;html=1;&quot; value=&quot;&amp;#10;&amp;lt;span style=&amp;quot;color: rgb(24, 32, 51); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &amp;amp;quot;Segoe UI&amp;amp;quot;, sans-serif; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 800; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: nowrap; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&amp;quot;&amp;gt;Attendee&amp;lt;/span&amp;gt;&amp;#10;&amp;#10;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;160&quot; width=&quot;1720&quot; y=&quot;140&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-17&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-27&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-5&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-6&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-5&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-27&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Receive confirmation&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;165&quot; x=&quot;744.0033740234375&quot; y=&quot;30.003312988281323&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-6&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-27&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Arrive at venue&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;160&quot; x=&quot;980&quot; y=&quot;30&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-28&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; style=&quot;swimlane;startSize=40;horizontal=0;html=1;&quot; value=&quot;&amp;lt;span style=&amp;quot;color: rgb(24, 32, 51); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &amp;amp;quot;Segoe UI&amp;amp;quot;, sans-serif; font-size: 14px; text-align: start; background-color: rgb(255, 255, 255);&amp;quot;&amp;gt;On-site Staff&amp;lt;/span&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;160&quot; width=&quot;1720&quot; y=&quot;300&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-19&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-28&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-7&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-8&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-7&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-28&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Search attendee in list&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;160&quot; x=&quot;980&quot; y=&quot;45&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-21&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-28&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-8&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-9&quot; value=&quot;Yes&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-8&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-28&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;&quot; value=&quot;Attendee found?&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;82&quot; width=&quot;125&quot; x=&quot;1177.5033740234376&quot; y=&quot;39.00331298828121&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-9&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-28&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Mark check-in manually&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;160&quot; x=&quot;1380.0033740234376&quot; y=&quot;45.00331298828121&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-35&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; style=&quot;swimlane;startSize=40;horizontal=0;html=1;&quot; value=&quot;&amp;lt;div&amp;gt;Operational Records&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;&amp;lt;br&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;&amp;lt;/div&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;260&quot; width=&quot;1720&quot; y=&quot;460&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-10&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-35&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Escalate issue&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;145&quot; x=&quot;1167.5033740234376&quot; y=&quot;30.00331298828121&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-24&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-35&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-11&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-12&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-11&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-35&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Update spreadsheet or paper list&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;180&quot; x=&quot;1025.0033740234376&quot; y=&quot;130.0033129882812&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-12&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-35&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Reconcile records after event&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;180&quot; x=&quot;1275.0033740234376&quot; y=&quot;130.0033129882812&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-16&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-4&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-5&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-18&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-6&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-7&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-23&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-8&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-10&quot; value=&quot;No&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;eBD-PuBbzEaJAXKhdbq6-36&quot; edge=&quot;1&quot; parent=&quot;eBD-PuBbzEaJAXKhdbq6-25&quot; source=&quot;eBD-PuBbzEaJAXKhdbq6-11&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;&quot; target=&quot;eBD-PuBbzEaJAXKhdbq6-2&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+</metadata>
+<defs>
+    <marker id="arrow_as_is_process_svg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526071"/></marker>
+    <filter id="softShadow_as_is_process_svg" x="-5%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1f2937" flood-opacity="0.12"/></filter>
+    </defs>
+<style>
+    .bpmn-svg { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; }
+    .bpmn-svg text { fill: #172033; font-size: 13px; font-weight: 650; }
+    .bpmn-svg .diagram-title { font-size: 22px; font-weight: 800; }
+    .bpmn-svg .lane-title { font-size: 14px; font-weight: 800; fill: #111827; }
+    .bpmn-svg .edge-label { font-size: 11px; font-weight: 750; fill: #526071; }
+    </style>
+<rect x="41.0" y="50.0" width="1800.0" height="800.0" rx="18" fill="#ffffff"/>
+<rect x="81.0" y="90.0" width="1720.0" height="720.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="81.0" y="90.0" width="1720.0" height="20" rx="8" fill="#111827"/>
+<text class="diagram-title" x="941.0" y="105.0" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" style="fill:#ffffff;font-size:13px;font-weight:800;letter-spacing:.02em;">AS IS CHECK IN FLOW</text>
+<rect x="81.0" y="110.0" width="1720.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="81.0" y="110.0" width="120" height="120.0" fill="#fff7ed" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="141.0" y="162.0" text-anchor="middle" dominant-baseline="middle">Event Operations</text>
+<text class="lane-title" x="141.0" y="178.0" text-anchor="middle" dominant-baseline="middle">Team</text>
+<rect x="81.0" y="230.0" width="1720.0" height="160.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="81.0" y="230.0" width="120" height="160.0" fill="#ecfdf5" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="141.0" y="310.0" text-anchor="middle" dominant-baseline="middle">Attendee</text>
+<rect x="81.0" y="390.0" width="1720.0" height="160.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="81.0" y="390.0" width="120" height="160.0" fill="#fefce8" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="141.0" y="470.0" text-anchor="middle" dominant-baseline="middle">On-site Staff</text>
+<rect x="81.0" y="550.0" width="1720.0" height="260.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="81.0" y="550.0" width="120" height="260.0" fill="#f8fafc" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="141.0" y="672.0" text-anchor="middle" dominant-baseline="middle">Operational</text>
+<text class="lane-title" x="141.0" y="688.0" text-anchor="middle" dominant-baseline="middle">Records</text>
+<g class="edges">
+<path d="M370.003 165.003 L410.003 165.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M570.003 165.003 L610.003 165.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M780.003 165.003 L820.003 165.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M990.003 295.003 L1061 295" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M1221 470 L1258.5 470.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M1383.5 470.003 L1461 470.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<text class="edge-label" x="1422.25" y="462.003" text-anchor="middle">Yes</text>
+<path d="M1286 715.003 L1356 715.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M995.003 165.003 L910.003 165.003 L910.003 295.003 L825.003 295.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M1221 295 L1141 295 L1141 470 L1061 470" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<path d="M1258.5 470.003 L1326 470.003 L1326 615.003 L1393.5 615.003" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_as_is_process_svg)"/>
+<text class="edge-label" x="1326" y="534.503" text-anchor="middle">No</text>
+<path d="M1106 715.003 L838.003 715.003 L838.003 165.003 L570.003 165.003" fill="none" stroke="#526071" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow_as_is_process_svg)"/>
+</g>
+<g class="nodes" filter="url(#softShadow_as_is_process_svg)">
+<rect x="220.003" y="130.003" width="150" height="70" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="295.003" y="157.003" text-anchor="middle" dominant-baseline="middle">Collect attendee</text>
+<text x="295.003" y="173.003" text-anchor="middle" dominant-baseline="middle">data</text>
+<rect x="410.003" y="130.003" width="160" height="70" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="490.003" y="165.003" text-anchor="middle" dominant-baseline="middle">Maintain spreadsheet</text>
+<rect x="610.003" y="130.003" width="170" height="70" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="695.003" y="157.003" text-anchor="middle" dominant-baseline="middle">Prepare ticket info</text>
+<text x="695.003" y="173.003" text-anchor="middle" dominant-baseline="middle">manually</text>
+<rect x="820.003" y="130.003" width="175" height="70" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="907.503" y="157.003" text-anchor="middle" dominant-baseline="middle">Send confirmation</text>
+<text x="907.503" y="173.003" text-anchor="middle" dominant-baseline="middle">manually</text>
+<rect x="825.003" y="260.003" width="165" height="70" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="907.503" y="295.003" text-anchor="middle" dominant-baseline="middle">Receive confirmation</text>
+<rect x="1061" y="260" width="160" height="70" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1141" y="295" text-anchor="middle" dominant-baseline="middle">Arrive at venue</text>
+<rect x="1061" y="435" width="160" height="70" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="1141" y="462" text-anchor="middle" dominant-baseline="middle">Search attendee in</text>
+<text x="1141" y="478" text-anchor="middle" dominant-baseline="middle">list</text>
+<polygon points="1321,429.003 1383.5,470.003 1321,511.003 1258.5,470.003" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="1321" y="470.003" text-anchor="middle" dominant-baseline="middle">Attendee found?</text>
+<rect x="1461" y="435.003" width="160" height="70" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="1541" y="462.003" text-anchor="middle" dominant-baseline="middle">Mark check-in</text>
+<text x="1541" y="478.003" text-anchor="middle" dominant-baseline="middle">manually</text>
+<rect x="1248.5" y="580.003" width="145" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="1321" y="615.003" text-anchor="middle" dominant-baseline="middle">Escalate issue</text>
+<rect x="1106" y="680.003" width="180" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="1196" y="707.003" text-anchor="middle" dominant-baseline="middle">Update spreadsheet or</text>
+<text x="1196" y="723.003" text-anchor="middle" dominant-baseline="middle">paper list</text>
+<rect x="1356" y="680.003" width="180" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="1446" y="707.003" text-anchor="middle" dominant-baseline="middle">Reconcile records</text>
+<text x="1446" y="723.003" text-anchor="middle" dominant-baseline="middle">after event</text>
+</g>
+</svg>

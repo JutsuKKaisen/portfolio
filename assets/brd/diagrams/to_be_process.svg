@@ -1,0 +1,294 @@
+<svg class="bpmn-svg" xmlns="http://www.w3.org/2000/svg" width="2390" height="820" viewBox="0 0 2390 820" role="img" aria-label="Proposed Process To-Be BPMN Swimlane">
+<metadata>&lt;diagram name=&quot;Proposed Process To-Be BPMN Swimlane&quot; id=&quot;0&quot;&gt;
+    &lt;mxGraphModel dx=&quot;2651&quot; dy=&quot;1704&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;2400&quot; pageHeight=&quot;840&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-22&quot; parent=&quot;1&quot; style=&quot;swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=20;horizontalStack=0;html=1;&quot; value=&quot;TO BE CHECK IN FLOW&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;740&quot; width=&quot;2330&quot; x=&quot;20&quot; y=&quot;40&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-23&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; style=&quot;swimlane;startSize=50;horizontal=0;html=1;whiteSpace=wrap;&quot; value=&quot;Admin / Super Admin&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;2330&quot; y=&quot;20&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-29&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-23&quot; source=&quot;2&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;3&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;2&quot; parent=&quot;dmnvWjII1Irwi3jK174W-23&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Prepare attendee CSV&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;155&quot; x=&quot;140&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;3&quot; parent=&quot;dmnvWjII1Irwi3jK174W-23&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Upload CSV&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;125&quot; x=&quot;330&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-43&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-23&quot; source=&quot;4&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=default;&quot; target=&quot;5&quot; value=&quot;Admin approves after clean validation&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;4&quot; parent=&quot;dmnvWjII1Irwi3jK174W-23&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Review validation result&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;165&quot; x=&quot;1050&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;5&quot; parent=&quot;dmnvWjII1Irwi3jK174W-23&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Confirm email sending&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;160&quot; x=&quot;1540&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-24&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; style=&quot;swimlane;startSize=50;horizontal=0;html=1;&quot; value=&quot;Ticketin System&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;2330&quot; y=&quot;140&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-33&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; source=&quot;6&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;7&quot; value=&quot; &quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;6&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Validate CSV data&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;150&quot; x=&quot;317.5&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-32&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; source=&quot;7&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;8&quot; value=&quot;Yes&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;7&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;&quot; value=&quot;Valid rows?&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;76&quot; width=&quot;115&quot; x=&quot;510&quot; y=&quot;22&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-34&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; source=&quot;8&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;&quot; target=&quot;9&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;8&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Generate ticket codes&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;150&quot; x=&quot;670&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-36&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; source=&quot;9&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;10&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;9&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Generate QR ticket images&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;165&quot; x=&quot;860&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-37&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; source=&quot;10&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;11&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;10&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Validate email candidates&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;170&quot; x=&quot;1050&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;11&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;&quot; value=&quot;Email ready?&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;76&quot; width=&quot;115&quot; x=&quot;1280&quot; y=&quot;22&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-50&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; source=&quot;12&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;13&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;12&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Validate scanned ticket&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;165&quot; x=&quot;1740&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;13&quot; parent=&quot;dmnvWjII1Irwi3jK174W-24&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;&quot; value=&quot;First valid check-in?&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;82&quot; width=&quot;125&quot; x=&quot;1940&quot; y=&quot;19&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-25&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; style=&quot;swimlane;startSize=50;horizontal=0;html=1;&quot; value=&quot;Google Workspace&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;2330&quot; y=&quot;260&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-38&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-25&quot; source=&quot;15&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;16&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;15&quot; parent=&quot;dmnvWjII1Irwi3jK174W-25&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Store ticket records&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;165&quot; x=&quot;860&quot; y=&quot;40&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;16&quot; parent=&quot;dmnvWjII1Irwi3jK174W-25&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Store QR image files&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;160&quot; x=&quot;1085&quot; y=&quot;40&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;14&quot; parent=&quot;dmnvWjII1Irwi3jK174W-25&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Update check-in status&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;160&quot; x=&quot;2100&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-26&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; style=&quot;swimlane;startSize=50;horizontal=0;html=1;&quot; value=&quot;Gmail SMTP&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;2330&quot; y=&quot;380&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;17&quot; parent=&quot;dmnvWjII1Irwi3jK174W-26&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Send ticket emails&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;160&quot; x=&quot;1380&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;22&quot; parent=&quot;dmnvWjII1Irwi3jK174W-26&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Return caution or error&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;160&quot; x=&quot;1922.5&quot; y=&quot;40&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-27&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; style=&quot;swimlane;startSize=50;horizontal=0;html=1;&quot; value=&quot;Attendee&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;2330&quot; y=&quot;500&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-46&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-27&quot; source=&quot;18&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;19&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;18&quot; parent=&quot;dmnvWjII1Irwi3jK174W-27&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Receive QR ticket email&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;160&quot; x=&quot;1380&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;19&quot; parent=&quot;dmnvWjII1Irwi3jK174W-27&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Present QR ticket&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;150&quot; x=&quot;1590&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-28&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; style=&quot;swimlane;startSize=50;horizontal=0;html=1;&quot; value=&quot;Operator&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;120&quot; width=&quot;2330&quot; y=&quot;620&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;20&quot; parent=&quot;dmnvWjII1Irwi3jK174W-28&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;Scan QR code&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;150&quot; x=&quot;1590&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;21&quot; parent=&quot;dmnvWjII1Irwi3jK174W-28&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;&quot; value=&quot;View check-in result&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;62&quot; width=&quot;155&quot; x=&quot;2102.5&quot; y=&quot;29&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-30&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;3&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;6&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-31&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;7&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;&quot; target=&quot;4&quot; value=&quot;No&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-35&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;9&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;15&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-39&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;16&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;11&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-41&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;11&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;17&quot; value=&quot;Yes&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-42&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;11&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;&quot; target=&quot;4&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-54&quot; connectable=&quot;0&quot; parent=&quot;dmnvWjII1Irwi3jK174W-42&quot; style=&quot;edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];&quot; value=&quot;No&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.4619&quot; y=&quot;-4&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint as=&quot;offset&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-44&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;5&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;&quot; target=&quot;17&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-45&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;17&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;18&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-47&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;19&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;20&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-49&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;20&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;&quot; target=&quot;12&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-51&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;13&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;14&quot; value=&quot;Yes&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.3299&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint as=&quot;offset&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-52&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;13&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;&quot; target=&quot;22&quot; value=&quot;No&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dmnvWjII1Irwi3jK174W-53&quot; edge=&quot;1&quot; parent=&quot;dmnvWjII1Irwi3jK174W-22&quot; source=&quot;14&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;&quot; target=&quot;21&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+</metadata>
+<defs>
+    <marker id="arrow_to_be_process_svg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526071"/></marker>
+    <filter id="softShadow_to_be_process_svg" x="-5%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1f2937" flood-opacity="0.12"/></filter>
+    </defs>
+<style>
+    .bpmn-svg { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; }
+    .bpmn-svg text { fill: #172033; font-size: 13px; font-weight: 650; }
+    .bpmn-svg .diagram-title { font-size: 22px; font-weight: 800; }
+    .bpmn-svg .lane-title { font-size: 14px; font-weight: 800; fill: #111827; }
+    .bpmn-svg .edge-label { font-size: 11px; font-weight: 750; fill: #526071; }
+    </style>
+<rect x="0" y="0" width="2390.0" height="820.0" rx="18" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="2330.0" height="740.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="20.0" y="40.0" width="2330.0" height="20" rx="8" fill="#111827"/>
+<text class="diagram-title" x="1185.0" y="55.0" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" style="fill:#ffffff;font-size:13px;font-weight:800;letter-spacing:.02em;">TO BE CHECK IN FLOW</text>
+<rect x="20.0" y="60.0" width="2330.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="20.0" y="60.0" width="120" height="120.0" fill="#fff7ed" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="80.0" y="112.0" text-anchor="middle" dominant-baseline="middle">Admin / Super</text>
+<text class="lane-title" x="80.0" y="128.0" text-anchor="middle" dominant-baseline="middle">Admin</text>
+<rect x="20.0" y="180.0" width="2330.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="20.0" y="180.0" width="120" height="120.0" fill="#eef4ff" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="80.0" y="240.0" text-anchor="middle" dominant-baseline="middle">Ticketin System</text>
+<rect x="20.0" y="300.0" width="2330.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="20.0" y="300.0" width="120" height="120.0" fill="#f8fafc" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="80.0" y="360.0" text-anchor="middle" dominant-baseline="middle">Google Workspace</text>
+<rect x="20.0" y="420.0" width="2330.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="20.0" y="420.0" width="120" height="120.0" fill="#f5f3ff" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="80.0" y="480.0" text-anchor="middle" dominant-baseline="middle">Gmail SMTP</text>
+<rect x="20.0" y="540.0" width="2330.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="20.0" y="540.0" width="120" height="120.0" fill="#ecfdf5" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="80.0" y="600.0" text-anchor="middle" dominant-baseline="middle">Attendee</text>
+<rect x="20.0" y="660.0" width="2330.0" height="120.0" fill="#ffffff" stroke="#d9e0ea" stroke-width="1"/>
+<rect x="20.0" y="660.0" width="120" height="120.0" fill="#fefce8" stroke="#d9e0ea" stroke-width="1"/>
+<text class="lane-title" x="80.0" y="720.0" text-anchor="middle" dominant-baseline="middle">Operator</text>
+<g class="edges">
+<path d="M315 120 L350 120" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1235 120 L1560 120" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<text class="edge-label" x="1397.5" y="112" text-anchor="middle">Admin approves after clean validation</text>
+<path d="M487.5 240 L530 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M645 240 L690 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<text class="edge-label" x="667.5" y="232" text-anchor="middle">Yes</text>
+<path d="M840 240 L880 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1045 240 L1070 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1240 240 L1300 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1925 240 L1960 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1045 371 L1105 371" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1560 600 L1610 600" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M350 120 L418.75 120 L418.75 240 L487.5 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M645 240 L857.5 240 L857.5 120 L1070 120" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<text class="edge-label" x="857.5" y="172" text-anchor="middle">No</text>
+<path d="M1045 240 L962.5 240 L962.5 371 L880 371" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1265 371 L1265 371 L1265 240 L1300 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1415 240 L1415 240 L1415 480 L1400 480" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<text class="edge-label" x="1407.5" y="352" text-anchor="middle">Yes</text>
+<path d="M1300 240 L1267.5 240 L1267.5 120 L1235 120" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1560 120 L1560 120 L1560 480 L1560 480" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1560 480 L1480 480 L1480 600 L1400 600" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1760 600 L1685 600 L1685 720 L1610 720" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M1760 720 L1760 720 L1760 240 L1760 240" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<path d="M2085 240 L2085 240 L2085 360 L2120 360" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<text class="edge-label" x="2102.5" y="292" text-anchor="middle">Yes</text>
+<path d="M1960 240 L2031.25 240 L2031.25 491 L2102.5 491" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+<text class="edge-label" x="2031.25" y="357.5" text-anchor="middle">No</text>
+<path d="M2280 360 L2201.25 360 L2201.25 720 L2122.5 720" fill="none" stroke="#526071" stroke-width="1.8" marker-end="url(#arrow_to_be_process_svg)"/>
+</g>
+<g class="nodes" filter="url(#softShadow_to_be_process_svg)">
+<rect x="160" y="89" width="155" height="62" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="237.5" y="112" text-anchor="middle" dominant-baseline="middle">Prepare attendee</text>
+<text x="237.5" y="128" text-anchor="middle" dominant-baseline="middle">CSV</text>
+<rect x="350" y="89" width="125" height="62" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="412.5" y="120" text-anchor="middle" dominant-baseline="middle">Upload CSV</text>
+<rect x="1070" y="89" width="165" height="62" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="1152.5" y="112" text-anchor="middle" dominant-baseline="middle">Review validation</text>
+<text x="1152.5" y="128" text-anchor="middle" dominant-baseline="middle">result</text>
+<rect x="1560" y="89" width="160" height="62" rx="10" fill="#fff7ed" stroke="#ea8a20" stroke-width="1.6"/>
+<text x="1640" y="112" text-anchor="middle" dominant-baseline="middle">Confirm email</text>
+<text x="1640" y="128" text-anchor="middle" dominant-baseline="middle">sending</text>
+<rect x="337.5" y="209" width="150" height="62" rx="10" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="412.5" y="240" text-anchor="middle" dominant-baseline="middle">Validate CSV data</text>
+<polygon points="587.5,202 645,240 587.5,278 530,240" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="587.5" y="240" text-anchor="middle" dominant-baseline="middle">Valid rows?</text>
+<rect x="690" y="209" width="150" height="62" rx="10" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="765" y="232" text-anchor="middle" dominant-baseline="middle">Generate ticket</text>
+<text x="765" y="248" text-anchor="middle" dominant-baseline="middle">codes</text>
+<rect x="880" y="209" width="165" height="62" rx="10" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="962.5" y="232" text-anchor="middle" dominant-baseline="middle">Generate QR ticket</text>
+<text x="962.5" y="248" text-anchor="middle" dominant-baseline="middle">images</text>
+<rect x="1070" y="209" width="170" height="62" rx="10" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="1155" y="232" text-anchor="middle" dominant-baseline="middle">Validate email</text>
+<text x="1155" y="248" text-anchor="middle" dominant-baseline="middle">candidates</text>
+<polygon points="1357.5,202 1415,240 1357.5,278 1300,240" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="1357.5" y="240" text-anchor="middle" dominant-baseline="middle">Email ready?</text>
+<rect x="1760" y="209" width="165" height="62" rx="10" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="1842.5" y="232" text-anchor="middle" dominant-baseline="middle">Validate scanned</text>
+<text x="1842.5" y="248" text-anchor="middle" dominant-baseline="middle">ticket</text>
+<polygon points="2022.5,199 2085,240 2022.5,281 1960,240" fill="#eef4ff" stroke="#315fbd" stroke-width="1.6"/>
+<text x="2022.5" y="232" text-anchor="middle" dominant-baseline="middle">First valid</text>
+<text x="2022.5" y="248" text-anchor="middle" dominant-baseline="middle">check-in?</text>
+<rect x="880" y="340" width="165" height="62" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="962.5" y="371" text-anchor="middle" dominant-baseline="middle">Store ticket records</text>
+<rect x="1105" y="340" width="160" height="62" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="1185" y="371" text-anchor="middle" dominant-baseline="middle">Store QR image files</text>
+<rect x="2120" y="329" width="160" height="62" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="2200" y="352" text-anchor="middle" dominant-baseline="middle">Update check-in</text>
+<text x="2200" y="368" text-anchor="middle" dominant-baseline="middle">status</text>
+<rect x="1400" y="449" width="160" height="62" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="1480" y="480" text-anchor="middle" dominant-baseline="middle">Send ticket emails</text>
+<rect x="1942.5" y="460" width="160" height="62" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="2022.5" y="483" text-anchor="middle" dominant-baseline="middle">Return caution or</text>
+<text x="2022.5" y="499" text-anchor="middle" dominant-baseline="middle">error</text>
+<rect x="1400" y="569" width="160" height="62" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1480" y="592" text-anchor="middle" dominant-baseline="middle">Receive QR ticket</text>
+<text x="1480" y="608" text-anchor="middle" dominant-baseline="middle">email</text>
+<rect x="1610" y="569" width="150" height="62" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1685" y="600" text-anchor="middle" dominant-baseline="middle">Present QR ticket</text>
+<rect x="1610" y="689" width="150" height="62" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="1685" y="720" text-anchor="middle" dominant-baseline="middle">Scan QR code</text>
+<rect x="2122.5" y="689" width="155" height="62" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="2200" y="712" text-anchor="middle" dominant-baseline="middle">View check-in</text>
+<text x="2200" y="728" text-anchor="middle" dominant-baseline="middle">result</text>
+<rect x="-0.4619" y="-4" width="0" height="0" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="-0.4619" y="-4" text-anchor="middle" dominant-baseline="middle">No</text>
+</g>
+</svg>

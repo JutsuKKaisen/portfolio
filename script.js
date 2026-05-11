@@ -63,7 +63,11 @@ const content = {
           tag: "Project",
           name: "TIKETIN",
           descriptor: "Event ticketing and QR-based check-in for high-volume operations.",
-          body: "Built and integrated the core flow for ticket issuance, email confirmation, and real-time validation. The workflow supported events with 400+ attendees, reduced on-site staffing by 50%, and cut check-in time by 60%."
+          body: "Built and integrated the core flow for ticket generation, email confirmation, and real-time validation, supporting events with 400+ attendees while reducing staffing needs by 50% and check-in time by 60%.",
+          slug: "tiketin",
+          detailUrl: "projects/tiketin.html",
+          brdUrl: "assets/brd/tiketin-brd.html",
+          cta: "View Project Detail"
         },
         {
           tag: "Project",
@@ -290,7 +294,11 @@ const content = {
           tag: "Dự án",
           name: "TIKETIN",
           descriptor: "Nền tảng bán vé sự kiện và check-in bằng QR cho vận hành số lượng lớn.",
-          body: "Xây dựng và tích hợp luồng phát hành vé, email xác nhận và xác thực theo thời gian thực. Hệ thống hỗ trợ sự kiện với 400+ người tham dự, giảm 50% nhu cầu nhân sự tại điểm check-in và rút ngắn 60% thời gian check-in."
+          body: "Xây dựng và tích hợp luồng chính cho phát hành vé, email xác nhận và xác thực theo thời gian thực, hỗ trợ sự kiện với 400+ người tham dự, đồng thời giảm 50% nhu cầu nhân sự và 60% thời gian check-in.",
+          slug: "tiketin",
+          detailUrl: "projects/tiketin.html",
+          brdUrl: "assets/brd/tiketin-brd.html",
+          cta: "Xem chi tiết dự án"
         },
         {
           tag: "Dự án",
@@ -784,6 +792,13 @@ function renderEvidence(copy) {
             <h3>${item.name}</h3>
             <p class="case-body"><strong>${item.descriptor}</strong></p>
             <p class="evidence-copy">${item.body}</p>
+            ${item.detailUrl ? `
+              <div class="evidence-actions">
+                <a class="button button-secondary evidence-button" href="${item.detailUrl}" data-project-slug="${item.slug || ""}">
+                  ${item.cta}${icon("arrow_outward")}
+                </a>
+              </div>
+            ` : ""}
           </article>
         `).join("")}
       </div>

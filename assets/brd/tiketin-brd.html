@@ -1,0 +1,2586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticketin - Business Requirements Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: "basis",
+        nodeSpacing: 45,
+        rankSpacing: 60,
+        padding: 18
+      },
+      themeVariables: {
+        background: "#ffffff",
+        primaryColor: "#eef4ff",
+        primaryTextColor: "#172033",
+        primaryBorderColor: "#4f74b8",
+        lineColor: "#526071",
+        secondaryColor: "#f7fafc",
+        tertiaryColor: "#fff7ed",
+        fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+      }
+    });
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --ink: #182033;
+      --muted: #68758a;
+      --border: #d9e0ea;
+      --soft: #eef3f9;
+      --accent: #315fbd;
+      --accent-soft: #eaf1ff;
+      --code-bg: #101827;
+      --code-ink: #e7edf7;
+      --shadow: 0 18px 45px rgba(26, 39, 65, 0.08);
+      --radius: 18px;
+      --toc-width: 300px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.62; font-size: 16px; }
+    .layout { display: grid; grid-template-columns: var(--toc-width) minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 20px; background: #111827; color: #f8fafc; border-right: 1px solid rgba(255,255,255,0.08); }
+    .brand { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; }
+    .brand-subtitle { margin: 0; color: #aab4c4; font-size: 13px; }
+    .toc-label { margin: 0 0 10px; color: #cbd5e1; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    .toc a { display: block; color: #d8e1ef; text-decoration: none; border-radius: 10px; padding: 7px 10px; margin: 2px 0; transition: background 0.15s ease, color 0.15s ease; }
+    .toc a:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+    .toc-h2 { font-size: 13px; font-weight: 700; }
+    .toc-h3 { font-size: 12px; padding-left: 22px !important; color: #b9c6d8 !important; }
+    .content-wrap { padding: 34px; min-width: 0; }
+    .document { max-width: 1180px; margin: 0 auto; background: var(--paper); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: var(--radius); padding: 56px; }
+    h1, h2, h3, h4, h5, h6 { line-height: 1.2; letter-spacing: -0.025em; color: #111827; }
+    h1 { font-size: 42px; margin: 0 0 18px; padding-bottom: 22px; border-bottom: 2px solid var(--soft); }
+    h2 { font-size: 27px; margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--soft); }
+    h3 { font-size: 21px; margin-top: 34px; }
+    h4 { font-size: 17px; margin-top: 26px; }
+    .anchor { opacity: 0; margin-left: 8px; color: var(--accent); text-decoration: none; font-size: 0.75em; }
+    h1:hover .anchor, h2:hover .anchor, h3:hover .anchor, h4:hover .anchor { opacity: 1; }
+    p { margin: 14px 0; }
+    ul, ol { padding-left: 24px; margin: 14px 0 20px; }
+    li { margin: 7px 0; }
+    strong { color: #0f172a; }
+    code { background: #eef2f7; color: #1f3a70; padding: 2px 6px; border-radius: 6px; font-size: 0.9em; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .code-block { overflow-x: auto; background: var(--code-bg); color: var(--code-ink); padding: 18px 20px; border-radius: 14px; border: 1px solid #1f2937; margin: 18px 0 26px; font-size: 13px; }
+    .code-block code { background: transparent; color: inherit; padding: 0; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 30px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+    th { background: #f1f5fb; color: #172033; text-align: left; font-weight: 750; border-bottom: 1px solid var(--border); padding: 12px 14px; vertical-align: top; }
+    td { border-bottom: 1px solid #edf1f6; padding: 11px 14px; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tr:nth-child(even) td { background: #fcfdff; }
+    hr { border: 0; border-top: 1px solid var(--soft); margin: 28px 0; }
+    .diagram-card { margin: 24px 0 34px; padding: 16px 18px 18px; border: 1px solid #dbe5f3; border-radius: 18px; background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); box-shadow: 0 12px 30px rgba(37, 75, 128, 0.06); overflow-x: auto; }
+    .diagram-title { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: #244f9e; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    pre.mermaid { margin: 0; min-width: 920px; text-align: center; font-size: 13px; }
+    .mermaid svg { max-width: 100% !important; height: auto !important; }
+    .mermaid .nodeLabel { line-height: 1.25; }
+
+    .bpmn-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .bpmn-svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .bpmn-svg-wrap img.bpmn-svg-img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .layout { display: block; }
+      .sidebar { display: none; }
+      .content-wrap { padding: 0; }
+      .document { border: 0; box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+      h2 { page-break-before: auto; }
+      .diagram-card, .table-wrap { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; max-height: 420px; }
+      .content-wrap { padding: 18px; }
+      .document { padding: 30px 22px; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 23px; }
+      pre.mermaid { min-width: 820px; }
+    }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="brand-title">Ticketin BRD</p>
+        <p class="brand-subtitle">Business Requirements Document</p>
+      </div>
+      <p class="toc-label">Navigation</p>
+      <nav class="toc">
+        <a class="toc-h2" href="#1-document-control">1. Document Control</a>
+<a class="toc-h2" href="#2-glossary">2. Glossary</a>
+<a class="toc-h2" href="#3-executive-summary">3. Executive Summary</a>
+<a class="toc-h2" href="#4-business-background">4. Business Background</a>
+<a class="toc-h2" href="#5-business-drivers">5. Business Drivers</a>
+<a class="toc-h2" href="#6-business-objectives">6. Business Objectives</a>
+<a class="toc-h2" href="#7-success-metrics">7. Success Metrics</a>
+<a class="toc-h2" href="#8-stakeholders">8. Stakeholders</a>
+<a class="toc-h2" href="#9-user-roles-and-permissions">9. User Roles and Permissions</a>
+<a class="toc-h3" href="#91-role-overview">9.1 Role Overview</a>
+<a class="toc-h3" href="#92-permission-matrix">9.2 Permission Matrix</a>
+<a class="toc-h3" href="#93-role-details">9.3 Role Details</a>
+<a class="toc-h2" href="#10-scope">10. Scope</a>
+<a class="toc-h3" href="#101-in-scope">10.1 In Scope</a>
+<a class="toc-h3" href="#102-out-of-scope-for-current-release">10.2 Out of Scope for Current Release</a>
+<a class="toc-h2" href="#11-assumptions">11. Assumptions</a>
+<a class="toc-h2" href="#12-business-process-overview">12. Business Process Overview</a>
+<a class="toc-h3" href="#121-current-process-as-is-flow">12.1 Current Process / As-Is Flow</a>
+<a class="toc-h3" href="#122-proposed-process-to-be-flow">12.2 Proposed Process / To-Be Flow</a>
+<a class="toc-h2" href="#13-functional-business-requirements">13. Functional Business Requirements</a>
+<a class="toc-h3" href="#131-authentication-and-access-control">13.1 Authentication and Access Control</a>
+<a class="toc-h3" href="#132-admin-dashboard">13.2 Admin Dashboard</a>
+<a class="toc-h3" href="#133-ticket-list">13.3 Ticket List</a>
+<a class="toc-h3" href="#134-csv-upload-and-ticket-generation">13.4 CSV Upload and Ticket Generation</a>
+<a class="toc-h3" href="#135-email-candidate-validation-and-sending">13.5 Email Candidate Validation and Sending</a>
+<a class="toc-h3" href="#136-qr-check-in">13.6 QR Check-in</a>
+<a class="toc-h2" href="#14-data-requirements">14. Data Requirements</a>
+<a class="toc-h3" href="#141-ticket-data-schema">14.1 Ticket Data Schema</a>
+<a class="toc-h3" href="#142-email-status-enum">14.2 Email Status Enum</a>
+<a class="toc-h3" href="#143-check-in-status-enum">14.3 Check-in Status Enum</a>
+<a class="toc-h2" href="#15-standardized-state-design">15. Standardized State Design</a>
+<a class="toc-h3" href="#151-global-state-model">15.1 Global State Model</a>
+<a class="toc-h3" href="#152-csv-upload-state">15.2 CSV Upload State</a>
+<a class="toc-h3" href="#153-email-sending-state">15.3 Email Sending State</a>
+<a class="toc-h3" href="#154-check-in-state">15.4 Check-in State</a>
+<a class="toc-h2" href="#16-edge-cases-and-expected-handling">16. Edge Cases and Expected Handling</a>
+<a class="toc-h3" href="#161-authentication-edge-cases">16.1 Authentication Edge Cases</a>
+<a class="toc-h3" href="#162-csv-upload-edge-cases">16.2 CSV Upload Edge Cases</a>
+<a class="toc-h3" href="#163-check-in-edge-cases">16.3 Check-in Edge Cases</a>
+<a class="toc-h3" href="#164-email-edge-cases">16.4 Email Edge Cases</a>
+<a class="toc-h2" href="#17-non-functional-requirements">17. Non-Functional Requirements</a>
+<a class="toc-h3" href="#171-performance">17.1 Performance</a>
+<a class="toc-h3" href="#172-reliability">17.2 Reliability</a>
+<a class="toc-h3" href="#173-security">17.3 Security</a>
+<a class="toc-h3" href="#174-usability">17.4 Usability</a>
+<a class="toc-h3" href="#175-deployment">17.5 Deployment</a>
+<a class="toc-h2" href="#18-acceptance-criteria-summary">18. Acceptance Criteria Summary</a>
+<a class="toc-h3" href="#181-given-when-then-summary">18.1 Given / When / Then Summary</a>
+<a class="toc-h2" href="#19-business-test-case-table">19. Business Test Case Table</a>
+<a class="toc-h3" href="#191-authentication">19.1 Authentication</a>
+<a class="toc-h3" href="#192-csv-upload">19.2 CSV Upload</a>
+<a class="toc-h3" href="#193-email-sending">19.3 Email Sending</a>
+<a class="toc-h3" href="#194-check-in">19.4 Check-in</a>
+<a class="toc-h2" href="#20-future-enhancements">20. Future Enhancements</a>
+<a class="toc-h3" href="#201-product-enhancements">20.1 Product Enhancements</a>
+<a class="toc-h3" href="#202-technical-enhancements">20.2 Technical Enhancements</a>
+<a class="toc-h3" href="#203-deployment-enhancements">20.3 Deployment Enhancements</a>
+<a class="toc-h2" href="#21-risks-and-mitigation">21. Risks and Mitigation</a>
+<a class="toc-h2" href="#22-open-questions">22. Open Questions</a>
+<a class="toc-h2" href="#23-conclusion">23. Conclusion</a>
+      </nav>
+    </aside>
+    <main class="content-wrap">
+      <article class="document">
+        <h1 id="ticketin-business-requirements-document-brd">Ticketin - Business Requirements Document (BRD)<a class="anchor" href="#ticketin-business-requirements-document-brd">#</a></h1>
+<h2 id="1-document-control">1. Document Control<a class="anchor" href="#1-document-control">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Project Name</td>
+  <td>Ticketin</td>
+</tr>
+<tr>
+  <td>Document Type</td>
+  <td>Business Requirements Document (BRD)</td>
+</tr>
+<tr>
+  <td>Version</td>
+  <td>1.0</td>
+</tr>
+<tr>
+  <td>Language</td>
+  <td>English</td>
+</tr>
+<tr>
+  <td>Intended Audience</td>
+  <td>Project Manager, Developers, Recruiters, Technical Reviewers</td>
+</tr>
+<tr>
+  <td>Primary Purpose</td>
+  <td>Portfolio-grade business requirement documentation for an event ticketing and QR check-in system</td>
+</tr>
+<tr>
+  <td>Target Deployment</td>
+  <td>Production-oriented deployment using Docker on VPS with HTTPS</td>
+</tr>
+<tr>
+  <td>Current System Scale</td>
+  <td>Internal event operation, fewer than 500 attendees</td>
+</tr>
+<tr>
+  <td>Related System Context</td>
+  <td>React frontend, Flask backend, Google Sheets, Google Drive, Gmail SMTP</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-glossary">2. Glossary<a class="anchor" href="#2-glossary">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Term / Abbreviation</th>
+  <th>Full Form</th>
+  <th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>BRD</td>
+  <td>Business Requirements Document</td>
+  <td>A business-level document that defines the business context, scope, stakeholders, requirements, process flows, assumptions, risks, and acceptance criteria for a project.</td>
+</tr>
+<tr>
+  <td>BA</td>
+  <td>Business Analyst</td>
+  <td>A role responsible for analyzing business needs, documenting requirements, modeling processes, and bridging communication between business stakeholders and technical teams.</td>
+</tr>
+<tr>
+  <td>SRS</td>
+  <td>Software Requirements Specification</td>
+  <td>A more technical requirements document that describes system behavior, functional requirements, non-functional requirements, interfaces, and constraints in detail.</td>
+</tr>
+<tr>
+  <td>FR</td>
+  <td>Functional Requirement</td>
+  <td>A requirement describing what the system must do, such as uploading a CSV file, sending ticket emails, or validating a QR code.</td>
+</tr>
+<tr>
+  <td>NFR</td>
+  <td>Non-Functional Requirement</td>
+  <td>A requirement describing how the system should perform, such as security, reliability, usability, performance, and deployment constraints.</td>
+</tr>
+<tr>
+  <td>AC</td>
+  <td>Acceptance Criteria</td>
+  <td>Conditions that must be satisfied for a requirement or feature to be accepted as complete.</td>
+</tr>
+<tr>
+  <td>TC</td>
+  <td>Test Case</td>
+  <td>A defined test scenario used to verify whether the system behaves as expected.</td>
+</tr>
+<tr>
+  <td>UI</td>
+  <td>User Interface</td>
+  <td>The screens, pages, forms, and visual elements that users interact with.</td>
+</tr>
+<tr>
+  <td>UX</td>
+  <td>User Experience</td>
+  <td>The overall experience and ease of use when users interact with the system.</td>
+</tr>
+<tr>
+  <td>API</td>
+  <td>Application Programming Interface</td>
+  <td>A software interface that allows the frontend, backend, or external services to exchange data.</td>
+</tr>
+<tr>
+  <td>CSV</td>
+  <td>Comma-Separated Values</td>
+  <td>A structured text file format used to import attendee data into the system.</td>
+</tr>
+<tr>
+  <td>QR</td>
+  <td>Quick Response Code</td>
+  <td>A machine-readable code used in Ticketin to represent a unique ticket code for check-in.</td>
+</tr>
+<tr>
+  <td>SMTP</td>
+  <td>Simple Mail Transfer Protocol</td>
+  <td>A protocol used by the system to send ticket confirmation emails through Gmail SMTP.</td>
+</tr>
+<tr>
+  <td>HTTPS</td>
+  <td>Hypertext Transfer Protocol Secure</td>
+  <td>A secure communication protocol required for production deployment.</td>
+</tr>
+<tr>
+  <td>VPS</td>
+  <td>Virtual Private Server</td>
+  <td>A virtual server environment used to host the production-oriented deployment.</td>
+</tr>
+<tr>
+  <td>Docker</td>
+  <td>Docker Platform</td>
+  <td>A containerization platform used to package and deploy the frontend and backend consistently.</td>
+</tr>
+<tr>
+  <td>Google Sheets</td>
+  <td>Google Sheets</td>
+  <td>The operational source of truth for ticket records, email status, and check-in status.</td>
+</tr>
+<tr>
+  <td>Google Drive</td>
+  <td>Google Drive</td>
+  <td>The storage location for generated QR ticket image files when Drive upload is enabled.</td>
+</tr>
+<tr>
+  <td>CODE</td>
+  <td>Ticket Code</td>
+  <td>A unique system-generated value assigned to each ticket and embedded in the QR code.</td>
+</tr>
+<tr>
+  <td>MSSV</td>
+  <td>Student ID / Attendee Identifier</td>
+  <td>A unique or semi-unique attendee identifier used in the imported CSV file.</td>
+</tr>
+<tr>
+  <td>TEN</td>
+  <td>Full Name</td>
+  <td>The attendee full name field in the ticket dataset.</td>
+</tr>
+<tr>
+  <td>LOP</td>
+  <td>Class / Group</td>
+  <td>The attendee class, group, or organizational unit field.</td>
+</tr>
+<tr>
+  <td>MAIL</td>
+  <td>Email Address</td>
+  <td>The attendee email field used for sending ticket confirmation emails.</td>
+</tr>
+<tr>
+  <td>SDT</td>
+  <td>Phone Number</td>
+  <td>The attendee phone number field. This field is optional.</td>
+</tr>
+<tr>
+  <td>TRANG_THAI</td>
+  <td>Email Status</td>
+  <td>The ticket email delivery status, such as <code>Pending</code>, <code>Emails Sent</code>, or <code>Error</code>.</td>
+</tr>
+<tr>
+  <td>TRANG_THAI_VE</td>
+  <td>Ticket Check-in Status</td>
+  <td>The ticket check-in status, such as <code>NOT_CHECKED_IN</code> or <code>CHECKED_IN</code>.</td>
+</tr>
+<tr>
+  <td>CHECKIN_COUNT</td>
+  <td>Check-in Count</td>
+  <td>A count used to track check-in attempts or successful check-ins, depending on the final business rule.</td>
+</tr>
+<tr>
+  <td>As-Is Process</td>
+  <td>Current Process</td>
+  <td>The current manual or semi-manual business process before Ticketin is applied.</td>
+</tr>
+<tr>
+  <td>To-Be Process</td>
+  <td>Proposed Process</td>
+  <td>The improved business process after Ticketin is implemented.</td>
+</tr>
+<tr>
+  <td>Swimlane / Pool</td>
+  <td>Process Lane</td>
+  <td>A process modeling format that groups process steps by actor or responsibility area.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-executive-summary">3. Executive Summary<a class="anchor" href="#3-executive-summary">#</a></h2>
+<p>Ticketin is an internal event ticketing and check-in management system designed to support event operations from attendee import to QR ticket generation, email delivery, and on-site QR-based check-in.</p>
+<p>The system was originally designed for a mid-sized internal music fundraising event, where the operations team needed a fast, lightweight, and reliable way to manage attendees without building a full enterprise-grade ticketing platform.</p>
+<p>Ticketin supports the following core business capabilities:</p>
+<ul>
+<li>Import attendee data from a structured CSV file.</li>
+<li>Generate a unique ticket code for each attendee.</li>
+<li>Generate QR-based ticket images from each ticket code.</li>
+<li>Store ticket information in Google Sheets as the operational source of truth.</li>
+<li>Store ticket image files locally and optionally in Google Drive.</li>
+<li>Send ticket confirmation emails to attendees.</li>
+<li>Allow on-site staff to scan QR codes and validate attendees.</li>
+<li>Track email delivery status and check-in status separately.</li>
+</ul>
+<p>The BRD focuses on defining the business need, scope, user roles, business rules, workflows, states, edge cases, acceptance criteria, and future enhancement opportunities. The document is written to be detailed enough for PMs and developers to understand the product logic, while also being structured and polished enough to serve as a portfolio artifact for Business Analyst or Product-oriented roles.</p>
+<hr />
+<h2 id="4-business-background">4. Business Background<a class="anchor" href="#4-business-background">#</a></h2>
+<p>Event organizers often manage attendee data through spreadsheets, manual emails, and ad-hoc check-in lists. This approach becomes error-prone when the event has hundreds of attendees, especially when the team needs to:</p>
+<ul>
+<li>Verify whether each attendee has received a ticket.</li>
+<li>Avoid duplicated or invalid check-ins.</li>
+<li>Identify attendees quickly at the venue entrance.</li>
+<li>Reduce manual workload for event staff.</li>
+<li>Maintain a reliable operational record before, during, and after the event.</li>
+</ul>
+<p>Ticketin addresses this problem by digitizing the ticket issuance and check-in process while keeping the operational model simple. Instead of requiring a dedicated database and complex admin system, the platform uses Google Sheets as the primary operational data store, making it accessible and easy to audit for non-technical event operators.</p>
+<hr />
+<h2 id="5-business-drivers">5. Business Drivers<a class="anchor" href="#5-business-drivers">#</a></h2>
+<p>The key business drivers for Ticketin are:</p>
+<ol>
+<li><p><strong>Operational efficiency</strong></p>
+<ul>
+<li>Event teams need to reduce repetitive manual work such as preparing ticket records, sending ticket emails, checking attendee names, and updating check-in status manually.</li>
+</ul>
+</li>
+<li><p><strong>Check-in accuracy</strong></p>
+<ul>
+<li>Manual attendee verification increases the risk of missed records, duplicate check-ins, and inconsistent event-day updates. A QR-based validation flow improves control and traceability.</li>
+</ul>
+</li>
+<li><p><strong>Event-day speed</strong></p>
+<ul>
+<li>The venue entrance process must support fast attendee validation, especially when many attendees arrive within a short time window.</li>
+</ul>
+</li>
+<li><p><strong>Low-cost implementation</strong></p>
+<ul>
+<li>The project needs to remain practical for small to mid-sized internal events by using accessible tools such as Google Sheets, Google Drive, Gmail SMTP, React, and Flask.</li>
+</ul>
+</li>
+<li><p><strong>Operational transparency</strong></p>
+<ul>
+<li>The operations team needs a single process to monitor ticket generation, email delivery status, and check-in status before, during, and after the event.</li>
+</ul>
+</li>
+<li><p><strong>Controlled role separation</strong></p>
+<ul>
+<li>Admin users should manage preparation and email delivery, while Operators should focus on venue check-in. This reduces accidental data changes and clarifies responsibilities.</li>
+</ul>
+</li>
+<li><p><strong>Portfolio and product-readiness value</strong></p>
+<ul>
+<li>The project should demonstrate practical business analysis capability, including process modeling, requirement definition, role-based access design, edge-case handling, acceptance criteria, and implementation feasibility.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="6-business-objectives">6. Business Objectives<a class="anchor" href="#6-business-objectives">#</a></h2>
+<p>The business objectives of Ticketin are:</p>
+<ol>
+<li><p><strong>Reduce manual event operation workload</strong></p>
+<ul>
+<li>Minimize manual ticket creation, manual email sending, and paper-based check-in.</li>
+</ul>
+</li>
+<li><p><strong>Improve check-in speed and accuracy</strong></p>
+<ul>
+<li>Allow on-site staff to verify tickets quickly through QR scanning.</li>
+<li>Prevent or flag repeated check-ins.</li>
+</ul>
+</li>
+<li><p><strong>Provide operational transparency</strong></p>
+<ul>
+<li>Allow the operations team to view ticket data, email status, and check-in status.</li>
+</ul>
+</li>
+<li><p><strong>Support controlled role-based access</strong></p>
+<ul>
+<li>Separate system-level operations from on-site check-in responsibilities.</li>
+</ul>
+</li>
+<li><p><strong>Maintain a lightweight architecture</strong></p>
+<ul>
+<li>Use Google Sheets and Google Drive to support fast implementation and easy operational inspection.</li>
+</ul>
+</li>
+<li><p><strong>Provide a production-ready foundation</strong></p>
+<ul>
+<li>Prepare the system for Docker-based deployment, HTTPS access, and future scalability improvements.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="7-success-metrics">7. Success Metrics<a class="anchor" href="#7-success-metrics">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Supported attendee volume</td>
+  <td>Fewer than 500 attendees per event</td>
+</tr>
+<tr>
+  <td>Check-in accuracy</td>
+  <td>Each valid QR code maps to exactly one ticket record</td>
+</tr>
+<tr>
+  <td>Duplicate check-in handling</td>
+  <td>Re-scan must be flagged clearly without silently overriding data</td>
+</tr>
+<tr>
+  <td>Email delivery traceability</td>
+  <td>Each ticket must maintain email sending status</td>
+</tr>
+<tr>
+  <td>CSV import reliability</td>
+  <td>Invalid rows must be reported and must not corrupt valid data</td>
+</tr>
+<tr>
+  <td>Staff usability</td>
+  <td>On-site staff should be able to check in attendees with minimal training</td>
+</tr>
+<tr>
+  <td>System stability</td>
+  <td>Check-in flow must prioritize correctness and fast response under event conditions</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-stakeholders">8. Stakeholders<a class="anchor" href="#8-stakeholders">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stakeholder</th>
+  <th>Description</th>
+  <th>Main Interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Event Operations Team</td>
+  <td>Team responsible for managing ticket data and event execution</td>
+  <td>Manage attendee import, ticket delivery, and operational tracking</td>
+</tr>
+<tr>
+  <td>On-site Staff / Operator</td>
+  <td>Staff working at the venue entrance</td>
+  <td>Scan QR codes and validate attendees quickly</td>
+</tr>
+<tr>
+  <td>Super Admin</td>
+  <td>Higher-privilege operator responsible for ticket correction and deletion</td>
+  <td>Edit or delete ticket records when required</td>
+</tr>
+<tr>
+  <td>Attendee</td>
+  <td>Event participant receiving a ticket by email</td>
+  <td>Receive a valid ticket and present it at check-in</td>
+</tr>
+<tr>
+  <td>Developer</td>
+  <td>Technical team member maintaining or extending the system</td>
+  <td>Understand flow, business rules, edge cases, and future improvements</td>
+</tr>
+<tr>
+  <td>Project Manager</td>
+  <td>Person responsible for project delivery and coordination</td>
+  <td>Understand scope, priorities, risks, and acceptance criteria</td>
+</tr>
+<tr>
+  <td>Recruiter / Technical Reviewer</td>
+  <td>External reader evaluating the project as a portfolio artifact</td>
+  <td>Assess product thinking, business analysis quality, and implementation maturity</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-user-roles-and-permissions">9. User Roles and Permissions<a class="anchor" href="#9-user-roles-and-permissions">#</a></h2>
+<h3 id="91-role-overview">9.1 Role Overview<a class="anchor" href="#91-role-overview">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Role</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Admin</td>
+  <td>General event operations team member responsible for managing tickets and email delivery</td>
+</tr>
+<tr>
+  <td>Super Admin</td>
+  <td>Higher-privilege admin who can edit and delete tickets</td>
+</tr>
+<tr>
+  <td>Operator</td>
+  <td>On-site staff responsible only for check-in activities</td>
+</tr>
+<tr>
+  <td>Attendee</td>
+  <td>Event participant who receives a ticket by email and does not directly interact with the system</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="92-permission-matrix">9.2 Permission Matrix<a class="anchor" href="#92-permission-matrix">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Capability</th>
+  <th style="text-align:right">Admin</th>
+  <th style="text-align:right">Super Admin</th>
+  <th style="text-align:right">Operator</th>
+  <th style="text-align:right">Attendee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Login to system</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>View dashboard</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Upload attendee CSV</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Generate tickets</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Send ticket emails</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>View full ticket list</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Scan QR code</td>
+  <td style="text-align:right">View-only in production; usable for dev/test</td>
+  <td style="text-align:right">View-only in production; usable for dev/test</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Update check-in status</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Edit ticket</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Delete ticket</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td>Receive ticket email</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">No</td>
+  <td style="text-align:right">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="93-role-details">9.3 Role Details<a class="anchor" href="#93-role-details">#</a></h3>
+<h4 id="admin">Admin<a class="anchor" href="#admin">#</a></h4>
+<p>The Admin represents the event operations team. Admins are responsible for preparing ticket data, sending ticket emails, and monitoring event status.</p>
+<p>Admin can:</p>
+<ul>
+<li>Upload attendee CSV files.</li>
+<li>Generate QR-based tickets.</li>
+<li>Send ticket confirmation emails.</li>
+<li>View dashboard and ticket list.</li>
+<li>View check-in information.</li>
+</ul>
+<p>Admin cannot:</p>
+<ul>
+<li>Update check-in status in production check-in flow.</li>
+<li>Edit or delete ticket records unless granted Super Admin privileges.</li>
+</ul>
+<p>In practice, Admin may use the check-in function during development and testing, but on event day the check-in update should be performed by Operators.</p>
+<hr />
+<h4 id="super-admin">Super Admin<a class="anchor" href="#super-admin">#</a></h4>
+<p>The Super Admin has all Admin capabilities plus ticket correction capabilities.</p>
+<p>Super Admin can:</p>
+<ul>
+<li>Edit ticket information.</li>
+<li>Delete ticket records.</li>
+<li>Perform correction workflows for operational mistakes.</li>
+</ul>
+<p>Super Admin capability is included in the target business requirement even if it is not fully implemented in the current system.</p>
+<hr />
+<h4 id="operator">Operator<a class="anchor" href="#operator">#</a></h4>
+<p>The Operator is an on-site event staff member responsible for validating attendees at the entrance.</p>
+<p>Operator can:</p>
+<ul>
+<li>Log in to the system.</li>
+<li>View the ticket list.</li>
+<li>Scan QR codes.</li>
+<li>Update check-in status when a valid ticket is scanned.</li>
+<li>See warning/caution states for repeated check-ins.</li>
+</ul>
+<p>Operator cannot:</p>
+<ul>
+<li>Upload attendee CSV files.</li>
+<li>Send ticket emails.</li>
+<li>Edit or delete ticket records.</li>
+<li>Access admin dashboard.</li>
+</ul>
+<hr />
+<h4 id="attendee">Attendee<a class="anchor" href="#attendee">#</a></h4>
+<p>The Attendee does not log in to the system.</p>
+<p>Attendee can:</p>
+<ul>
+<li>Receive ticket confirmation email.</li>
+<li>Present QR ticket at the event entrance.</li>
+</ul>
+<p>Attendee cannot:</p>
+<ul>
+<li>Access the system.</li>
+<li>Modify ticket information.</li>
+<li>Trigger check-in manually.</li>
+</ul>
+<hr />
+<h2 id="10-scope">10. Scope<a class="anchor" href="#10-scope">#</a></h2>
+<h3 id="101-in-scope">10.1 In Scope<a class="anchor" href="#101-in-scope">#</a></h3>
+<p>The BRD covers the following business capabilities:</p>
+<ol>
+<li>Authentication and role-based access</li>
+<li>Admin dashboard</li>
+<li>Ticket list viewing</li>
+<li>CSV attendee import</li>
+<li>Ticket code generation</li>
+<li>QR ticket image generation</li>
+<li>Google Sheet-based ticket storage</li>
+<li>Google Drive ticket image storage</li>
+<li>Email candidate validation</li>
+<li>Ticket confirmation email sending</li>
+<li>QR code scanning and check-in</li>
+<li>Check-in count tracking</li>
+<li>Email and check-in status tracking</li>
+<li>Error handling and edge case handling</li>
+<li>Production-oriented deployment expectations</li>
+</ol>
+<hr />
+<h3 id="102-out-of-scope-for-current-release">10.2 Out of Scope for Current Release<a class="anchor" href="#102-out-of-scope-for-current-release">#</a></h3>
+<p>The following items are not required for the current release and are moved to Future Enhancements:</p>
+<ul>
+<li>Public attendee registration form</li>
+<li>Payment integration</li>
+<li>Seat management</li>
+<li>Multi-event management</li>
+<li>Ticket transfer</li>
+<li>Full user management UI</li>
+<li>Advanced reporting and analytics</li>
+<li>Real database migration</li>
+<li>Full audit trail system</li>
+<li>Advanced role/permission matrix</li>
+<li>Automated email retry scheduler</li>
+<li>Manual ticket resend portal</li>
+<li>Self-service attendee portal</li>
+<li>Real-time websocket dashboard</li>
+<li>Advanced fraud detection</li>
+<li>Offline-first check-in mode</li>
+</ul>
+<hr />
+<h2 id="11-assumptions">11. Assumptions<a class="anchor" href="#11-assumptions">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A-001</td>
+  <td>The event has fewer than 500 attendees.</td>
+</tr>
+<tr>
+  <td>A-002</td>
+  <td>Google Sheets is the primary operational source of truth.</td>
+</tr>
+<tr>
+  <td>A-003</td>
+  <td>Each CSV row represents one attendee and one ticket.</td>
+</tr>
+<tr>
+  <td>A-004</td>
+  <td>One attendee may have multiple tickets, but each ticket is independent.</td>
+</tr>
+<tr>
+  <td>A-005</td>
+  <td>One email may appear in multiple ticket records.</td>
+</tr>
+<tr>
+  <td>A-006</td>
+  <td><code>MSSV</code> and <code>CODE</code> should be unique.</td>
+</tr>
+<tr>
+  <td>A-007</td>
+  <td>The attendee does not interact directly with the system.</td>
+</tr>
+<tr>
+  <td>A-008</td>
+  <td>On-site check-in is performed primarily by Operators.</td>
+</tr>
+<tr>
+  <td>A-009</td>
+  <td>Admin check-in is mainly for development and testing.</td>
+</tr>
+<tr>
+  <td>A-010</td>
+  <td>The system will be deployed using Docker on a VPS with HTTPS.</td>
+</tr>
+<tr>
+  <td>A-011</td>
+  <td>Backend and frontend may not run on default ports.</td>
+</tr>
+<tr>
+  <td>A-012</td>
+  <td>Check-in speed is important, but correctness and data consistency are higher priority.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-business-process-overview">12. Business Process Overview<a class="anchor" href="#12-business-process-overview">#</a></h2>
+<p>This section describes the current manual process and the proposed Ticketin-supported process. The flows are modeled as horizontal swimlane-style pools to separate responsibilities by actor.</p>
+<h3 id="121-current-process-as-is-flow">12.1 Current Process / As-Is Flow<a class="anchor" href="#121-current-process-as-is-flow">#</a></h3>
+<h4 id="1211-current-flow-diagram">12.1.1 Current Flow Diagram<a class="anchor" href="#1211-current-flow-diagram">#</a></h4>
+<div class="diagram-card"><div class="diagram-title">BPMN Swimlane Diagram</div><div class="bpmn-svg-wrap"><img class="bpmn-svg-img" src="diagrams/as_is_process.svg" alt="Current Process / As-Is BPMN Swimlane"></div></div>
+<h4 id="1212-current-flow-description">12.1.2 Current Flow Description<a class="anchor" href="#1212-current-flow-description">#</a></h4>
+<p>The current process relies on spreadsheets, manual email handling, and manual attendee verification. The Event Operations Team collects attendee information, maintains the attendee list in a spreadsheet, prepares ticket or confirmation information manually, and sends confirmation emails without a centralized ticket status workflow.</p>
+<p>When attendees arrive at the venue, On-site Staff search for the attendee in a spreadsheet or printed list. If the attendee is found, staff manually mark the attendee as checked in. If the attendee cannot be found, the issue is escalated back to the Event Operations Team for manual verification or correction.</p>
+<p>Key pain points in the As-Is process include:</p>
+<ul>
+<li>Manual ticket preparation creates repetitive pre-event workload.</li>
+<li>Manual email delivery makes it difficult to track which attendees have received valid tickets.</li>
+<li>On-site attendee lookup is slower when many attendees arrive at the same time.</li>
+<li>Duplicate or invalid check-ins are difficult to detect consistently.</li>
+<li>Event-day record updates may become inconsistent under time pressure.</li>
+<li>Post-event reconciliation requires manual checking across spreadsheets, paper notes, or chat messages.</li>
+</ul>
+<hr />
+<h3 id="122-proposed-process-to-be-flow">12.2 Proposed Process / To-Be Flow<a class="anchor" href="#122-proposed-process-to-be-flow">#</a></h3>
+<h4 id="1221-proposed-flow-diagram">12.2.1 Proposed Flow Diagram<a class="anchor" href="#1221-proposed-flow-diagram">#</a></h4>
+<div class="diagram-card"><div class="diagram-title">BPMN Swimlane Diagram</div><div class="bpmn-svg-wrap"><img class="bpmn-svg-img" src="diagrams/to_be_process.svg" alt="Proposed Process / To-Be BPMN Swimlane"></div></div>
+<h4 id="1222-proposed-flow-description">12.2.2 Proposed Flow Description<a class="anchor" href="#1222-proposed-flow-description">#</a></h4>
+<p>In the proposed process, Ticketin centralizes ticket generation, email delivery tracking, and QR-based check-in into a controlled workflow.</p>
+<p>Admin or Super Admin users prepare attendee data in a structured CSV file and upload it to the system. Ticketin validates the file, rejects invalid rows, reports row-level issues, generates unique ticket codes, creates QR ticket images, and saves valid ticket records to Google Sheets.</p>
+<p>Before ticket emails are sent, the system validates pending email candidates and checks whether the required ticket image files are available. Admin users review the validation result and confirm email sending only when the candidate list is ready. The system sends ticket emails and updates email delivery status for each ticket.</p>
+<p>On event day, Attendees present their QR tickets at the venue. Operators scan the QR codes, and Ticketin validates the ticket code, checks the current ticket status, updates valid first check-ins, and returns caution or error states for repeated scans, invalid QR codes, or missing records.</p>
+<p>The To-Be process improves the As-Is process by:</p>
+<ul>
+<li>Reducing manual ticket generation and email preparation.</li>
+<li>Separating Admin preparation duties from Operator check-in duties.</li>
+<li>Providing clearer tracking of email and check-in status.</li>
+<li>Reducing check-in time at the venue entrance.</li>
+<li>Improving control over duplicate scans, invalid QR codes, and missing ticket records.</li>
+<li>Creating a stronger foundation for future reporting, audit logging, and scalability improvements.</li>
+</ul>
+<hr />
+<h2 id="13-functional-business-requirements">13. Functional Business Requirements<a class="anchor" href="#13-functional-business-requirements">#</a></h2>
+<h3 id="131-authentication-and-access-control">13.1 Authentication and Access Control<a class="anchor" href="#131-authentication-and-access-control">#</a></h3>
+<h4 id="requirement-id-br-fr-001">Requirement ID: BR-FR-001<a class="anchor" href="#requirement-id-br-fr-001">#</a></h4>
+<p>The system shall allow authorized users to log in with username and password.</p>
+<h4 id="business-rules">Business Rules<a class="anchor" href="#business-rules">#</a></h4>
+<ul>
+<li>Users must be assigned a role.</li>
+<li>Supported roles are Admin, Super Admin, and Operator.</li>
+<li>Unauthorized users must not access protected pages.</li>
+<li>If the user session expires, the user must be required to log in again.</li>
+<li>Logout must clear both frontend state and server-side session.</li>
+</ul>
+<h4 id="expected-state">Expected State<a class="anchor" href="#expected-state">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>State</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Idle</td>
+  <td>Login page is loaded and waiting for input</td>
+</tr>
+<tr>
+  <td>Loading</td>
+  <td>Login request is being processed</td>
+</tr>
+<tr>
+  <td>Success</td>
+  <td>User is authenticated and redirected based on role</td>
+</tr>
+<tr>
+  <td>Error</td>
+  <td>Login fails due to invalid credentials or server issue</td>
+</tr>
+<tr>
+  <td>Session Expired</td>
+  <td>User must log in again</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="acceptance-criteria">Acceptance Criteria<a class="anchor" href="#acceptance-criteria">#</a></h4>
+<p><strong>AC-001</strong></p>
+<p>Given a valid user enters correct credentials,<br />
+When the user submits the login form,<br />
+Then the system authenticates the user and redirects them to the correct page based on role.</p>
+<p><strong>AC-002</strong></p>
+<p>Given a user session has expired,<br />
+When the user attempts to access a protected page,<br />
+Then the system redirects the user to the login page.</p>
+<hr />
+<h3 id="132-admin-dashboard">13.2 Admin Dashboard<a class="anchor" href="#132-admin-dashboard">#</a></h3>
+<h4 id="requirement-id-br-fr-002">Requirement ID: BR-FR-002<a class="anchor" href="#requirement-id-br-fr-002">#</a></h4>
+<p>The system shall provide Admin and Super Admin users with an operational dashboard.</p>
+<h4 id="dashboard-metrics">Dashboard Metrics<a class="anchor" href="#dashboard-metrics">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Total Tickets</td>
+  <td>Total number of ticket records</td>
+</tr>
+<tr>
+  <td>Checked-in Tickets</td>
+  <td>Number of tickets with successful check-in status</td>
+</tr>
+<tr>
+  <td>Pending Emails</td>
+  <td>Number of tickets whose email status is still pending</td>
+</tr>
+<tr>
+  <td>Emails Sent</td>
+  <td>Number of tickets whose email status is sent</td>
+</tr>
+<tr>
+  <td>Error Emails</td>
+  <td>Number of tickets with email sending error state</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="business-rules-2">Business Rules<a class="anchor" href="#business-rules-2">#</a></h4>
+<ul>
+<li>Dashboard is accessible only by Admin and Super Admin.</li>
+<li>Pending should refer to email pending status unless explicitly renamed.</li>
+<li>Dashboard values must be consistent with the ticket data source.</li>
+</ul>
+<h4 id="acceptance-criteria-2">Acceptance Criteria<a class="anchor" href="#acceptance-criteria-2">#</a></h4>
+<p><strong>AC-003</strong></p>
+<p>Given an Admin is logged in,<br />
+When the Admin opens the dashboard,<br />
+Then the system displays ticket and email status metrics.</p>
+<hr />
+<h3 id="133-ticket-list">13.3 Ticket List<a class="anchor" href="#133-ticket-list">#</a></h3>
+<h4 id="requirement-id-br-fr-003">Requirement ID: BR-FR-003<a class="anchor" href="#requirement-id-br-fr-003">#</a></h4>
+<p>The system shall provide a ticket list for Admin, Super Admin, and Operator users.</p>
+<h4 id="business-rules-3">Business Rules<a class="anchor" href="#business-rules-3">#</a></h4>
+<ul>
+<li>Admin and Super Admin can view the full ticket list.</li>
+<li>Operator can also view the full ticket list to support on-site verification.</li>
+<li>Only Super Admin can edit or delete tickets.</li>
+<li>Ticket list should display both email status and check-in status.</li>
+</ul>
+<h4 id="required-ticket-fields">Required Ticket Fields<a class="anchor" href="#required-ticket-fields">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CODE</td>
+  <td>Unique ticket code</td>
+</tr>
+<tr>
+  <td>TEN</td>
+  <td>Attendee full name</td>
+</tr>
+<tr>
+  <td>MSSV</td>
+  <td>Student ID or attendee identifier</td>
+</tr>
+<tr>
+  <td>LOP</td>
+  <td>Class or group</td>
+</tr>
+<tr>
+  <td>MAIL</td>
+  <td>Attendee email</td>
+</tr>
+<tr>
+  <td>SDT</td>
+  <td>Phone number</td>
+</tr>
+<tr>
+  <td>drive_link</td>
+  <td>Google Drive ticket image link</td>
+</tr>
+<tr>
+  <td>TRANG_THAI</td>
+  <td>Email status</td>
+</tr>
+<tr>
+  <td>TRANG_THAI_VE</td>
+  <td>Check-in status</td>
+</tr>
+<tr>
+  <td>CHECKIN_COUNT</td>
+  <td>Number of check-in attempts or successful check-in count</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="acceptance-criteria-3">Acceptance Criteria<a class="anchor" href="#acceptance-criteria-3">#</a></h4>
+<p><strong>AC-004</strong></p>
+<p>Given a logged-in Operator,<br />
+When the Operator opens the ticket list,<br />
+Then the Operator can view all ticket records but cannot edit, delete, upload, or send emails.</p>
+<hr />
+<h3 id="134-csv-upload-and-ticket-generation">13.4 CSV Upload and Ticket Generation<a class="anchor" href="#134-csv-upload-and-ticket-generation">#</a></h3>
+<h4 id="requirement-id-br-fr-004">Requirement ID: BR-FR-004<a class="anchor" href="#requirement-id-br-fr-004">#</a></h4>
+<p>The system shall allow Admin and Super Admin users to upload attendee data through a CSV file.</p>
+<h4 id="required-csv-header">Required CSV Header<a class="anchor" href="#required-csv-header">#</a></h4>
+<p>The CSV file must contain exactly the following columns:</p>
+<pre class="code-block"><code class="language-csv">TEN,MSSV,LOP,MAIL,SDT
+</code></pre>
+<h4 id="csv-validation-rules">CSV Validation Rules<a class="anchor" href="#csv-validation-rules">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Rule</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Header format</td>
+  <td>Must match the required header exactly</td>
+</tr>
+<tr>
+  <td>Extra columns</td>
+  <td>Not allowed</td>
+</tr>
+<tr>
+  <td>Missing columns</td>
+  <td>Not allowed</td>
+</tr>
+<tr>
+  <td>Empty rows</td>
+  <td>Must be ignored and not written to the system</td>
+</tr>
+<tr>
+  <td>Required fields</td>
+  <td><code>TEN</code>, <code>MSSV</code>, <code>LOP</code>, and <code>MAIL</code> are required</td>
+</tr>
+<tr>
+  <td>Optional fields</td>
+  <td><code>SDT</code> is optional</td>
+</tr>
+<tr>
+  <td>Email validation</td>
+  <td><code>MAIL</code> must follow a valid email format</td>
+</tr>
+<tr>
+  <td>MSSV validation</td>
+  <td>No strict format validation required, but value is required</td>
+</tr>
+<tr>
+  <td>Duplicate MSSV</td>
+  <td>Not allowed if uniqueness is enforced at ticket import level</td>
+</tr>
+<tr>
+  <td>Duplicate email</td>
+  <td>Allowed</td>
+</tr>
+<tr>
+  <td>Phone normalization</td>
+  <td>If <code>SDT</code> exists but lost the leading <code>0</code>, the system should normalize it so that phone numbers start with <code>0</code></td>
+</tr>
+<tr>
+  <td>Invalid row handling</td>
+  <td>Invalid rows must not be written and must be reported to Admin with row number</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="ticket-generation-rules">Ticket Generation Rules<a class="anchor" href="#ticket-generation-rules">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Rule</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ticket code</td>
+  <td>Must be generated automatically</td>
+</tr>
+<tr>
+  <td>Code uniqueness</td>
+  <td><code>CODE</code> must be unique</td>
+</tr>
+<tr>
+  <td>Code format</td>
+  <td>Randomized according to system-defined generation rules</td>
+</tr>
+<tr>
+  <td>Ticket independence</td>
+  <td>Each ticket is independent, even if email or attendee data is repeated</td>
+</tr>
+<tr>
+  <td>QR content</td>
+  <td>QR must contain the unique ticket code</td>
+</tr>
+<tr>
+  <td>Ticket image</td>
+  <td>System must generate a ticket image using the QR code and ticket template</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="error-handling-rules">Error Handling Rules<a class="anchor" href="#error-handling-rules">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Error Case</th>
+  <th>Expected Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Non-CSV file</td>
+  <td>Reject file and show error</td>
+</tr>
+<tr>
+  <td>Invalid header</td>
+  <td>Reject file and show error</td>
+</tr>
+<tr>
+  <td>Required field missing</td>
+  <td>Reject affected row and report row number</td>
+</tr>
+<tr>
+  <td>Invalid email</td>
+  <td>Reject affected row and report row number</td>
+</tr>
+<tr>
+  <td>Missing template</td>
+  <td>Stop process and show template missing error</td>
+</tr>
+<tr>
+  <td>Google Drive upload failure</td>
+  <td>Retry from the failed part; if still failing, skip affected file and report error</td>
+</tr>
+<tr>
+  <td>Partial row error</td>
+  <td>Do not write invalid rows; allow Admin to correct and re-upload</td>
+</tr>
+<tr>
+  <td>Google Sheet capacity</td>
+  <td>Assumed sufficient; system should still handle unexpected write errors</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="acceptance-criteria-4">Acceptance Criteria<a class="anchor" href="#acceptance-criteria-4">#</a></h4>
+<p><strong>AC-005</strong></p>
+<p>Given an Admin uploads a valid CSV file,<br />
+When the system processes the file,<br />
+Then the system generates unique ticket codes, creates QR ticket images, saves valid records, and reports the number of processed rows.</p>
+<p><strong>AC-006</strong></p>
+<p>Given a CSV row has a missing required field,<br />
+When the Admin uploads the file,<br />
+Then the system does not write that row and reports the row number to the Admin.</p>
+<p><strong>AC-007</strong></p>
+<p>Given a phone number exists but is missing the leading zero,<br />
+When the system processes the row,<br />
+Then the system normalizes the phone number to start with <code>0</code>.</p>
+<hr />
+<h3 id="135-email-candidate-validation-and-sending">13.5 Email Candidate Validation and Sending<a class="anchor" href="#135-email-candidate-validation-and-sending">#</a></h3>
+<h4 id="requirement-id-br-fr-005">Requirement ID: BR-FR-005<a class="anchor" href="#requirement-id-br-fr-005">#</a></h4>
+<p>The system shall allow Admin and Super Admin users to validate email candidates, preview recipients, confirm sending, and send ticket confirmation emails.</p>
+<h4 id="email-sending-flow">Email Sending Flow<a class="anchor" href="#email-sending-flow">#</a></h4>
+<div class="diagram-card"><div class="diagram-title">Process Diagram</div><pre class="mermaid">flowchart TD
+    A[Admin Opens Send Email Modal] --&gt; B[System Loads Pending Email Candidates]
+    B --&gt; C[System Validates Email Format and Ticket File Availability]
+    C --&gt; D{Validation Clean?}
+    D -- No --&gt; E[Show Invalid Emails / Missing Ticket Files]
+    E --&gt; F[Admin Fixes Data or Decides Retry Later]
+    D -- Yes --&gt; G[Show Confirm Modal]
+    G --&gt; H[Admin Confirms Sending]
+    H --&gt; I[System Sends Emails in Batches]
+    I --&gt; J{Any Sending Failure?}
+    J -- No --&gt; K[Mark All Sent]
+    J -- Yes --&gt; L[Retry Failed Emails Up To 2 Times]
+    L --&gt; M{Still Failed?}
+    M -- Yes --&gt; N[Keep or Mark Error Based on Failure Type]
+    M -- No --&gt; K
+    K --&gt; O[Show Sending Result Report]
+    N --&gt; O
+</pre></div>
+<h4 id="business-rules-4">Business Rules<a class="anchor" href="#business-rules-4">#</a></h4>
+<ul>
+<li>Only Admin and Super Admin can send emails.</li>
+<li>The system must return a detailed list of email candidates.</li>
+<li>The system should send all pending emails unless batch limits require splitting.</li>
+<li>The system must validate email format before confirmation.</li>
+<li>The system must check whether the ticket image exists before sending.</li>
+<li>If validation errors exist, the system must notify Admin before sending.</li>
+<li>If an email is sent successfully, the status must be updated to <code>Emails Sent</code>.</li>
+<li>If an email fails after retries, the system must report the failed email.</li>
+<li>Failed email records should remain <code>Pending</code> when retry is expected.</li>
+<li>If failure is final or unrecoverable, the system may update status to <code>Error</code>.</li>
+<li>Admin decides whether to retry failed email sending later.</li>
+</ul>
+<h4 id="email-status-values">Email Status Values<a class="anchor" href="#email-status-values">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Status</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pending</td>
+  <td>Email has not been sent successfully</td>
+</tr>
+<tr>
+  <td>Emails Sent</td>
+  <td>Email was sent successfully</td>
+</tr>
+<tr>
+  <td>Error</td>
+  <td>Email sending failed after retry or requires manual correction</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="acceptance-criteria-5">Acceptance Criteria<a class="anchor" href="#acceptance-criteria-5">#</a></h4>
+<p><strong>AC-008</strong></p>
+<p>Given pending ticket records with valid email addresses and existing ticket images,<br />
+When Admin confirms email sending,<br />
+Then the system sends emails and updates successfully sent records to <code>Emails Sent</code>.</p>
+<p><strong>AC-009</strong></p>
+<p>Given some email addresses are invalid,<br />
+When Admin opens the send email modal,<br />
+Then the system shows the invalid email list and prevents blind sending.</p>
+<p><strong>AC-010</strong></p>
+<p>Given an email fails to send,<br />
+When the system retries twice and still fails,<br />
+Then the system reports the email in the failed list and does not incorrectly mark it as successfully sent.</p>
+<hr />
+<h3 id="136-qr-check-in">13.6 QR Check-in<a class="anchor" href="#136-qr-check-in">#</a></h3>
+<h4 id="requirement-id-br-fr-006">Requirement ID: BR-FR-006<a class="anchor" href="#requirement-id-br-fr-006">#</a></h4>
+<p>The system shall allow Operators to scan QR codes and check in attendees at the event venue.</p>
+<h4 id="recommended-check-in-response-model">Recommended Check-in Response Model<a class="anchor" href="#recommended-check-in-response-model">#</a></h4>
+<p>For this system, the recommended business-level response should separate:</p>
+<ul>
+<li>Ticket lookup result</li>
+<li>Check-in action result</li>
+<li>Warning/caution state</li>
+<li>Current check-in count</li>
+</ul>
+<p>This allows the UI to show accurate states for success, repeated scan, invalid QR, and role-specific behavior.</p>
+<h4 id="check-in-business-flow">Check-in Business Flow<a class="anchor" href="#check-in-business-flow">#</a></h4>
+<div class="diagram-card"><div class="diagram-title">Process Diagram</div><pre class="mermaid">flowchart TD
+    A[Operator Scans QR] --&gt; B[System Extracts Ticket Code]
+    B --&gt; C{Code Format Valid?}
+    C -- No --&gt; D[Return 4xx Invalid QR Error]
+    C -- Yes --&gt; E[Search Ticket by CODE]
+    E --&gt; F{Ticket Found?}
+    F -- No --&gt; G[Return 404 Not Found]
+    F -- Yes --&gt; H{User Role}
+    H -- Operator --&gt; I[Update Check-in Status and Count]
+    H -- Admin/Super Admin --&gt; J[Show Ticket Information Only]
+    I --&gt; K{Already Checked-in?}
+    K -- Yes --&gt; L[Return Caution: Already Checked-in]
+    K -- No --&gt; M[Return Success: Checked-in]
+    J --&gt; N[Return View-only Ticket Info]
+</pre></div>
+<h4 id="business-rules-5">Business Rules<a class="anchor" href="#business-rules-5">#</a></h4>
+<ul>
+<li>Operator is the primary role allowed to update check-in status.</li>
+<li>Admin can scan and view ticket information, mainly for development and testing.</li>
+<li>Admin scan must not update check-in status in the production business flow.</li>
+<li>A valid ticket scan by Operator updates the check-in state.</li>
+<li>A repeated scan must return a caution flag indicating the ticket has already been checked in.</li>
+<li>Check-in cannot be undone.</li>
+<li>Each check-in attempt or successful check-in event should increase the check-in count based on the final implementation rule.</li>
+<li>QR code not belonging to the system must return an invalid QR error.</li>
+<li>Existing code not found in the ticket database must return 404.</li>
+<li>Backend/server errors must fall back immediately with a clear 5xx error state.</li>
+<li>If Operator session expires, the Operator must log in again.</li>
+<li>Ticket cache should renew every 2 minutes to balance speed and data freshness.</li>
+</ul>
+<h4 id="check-in-status-values">Check-in Status Values<a class="anchor" href="#check-in-status-values">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Status</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NOT_CHECKED_IN</td>
+  <td>Ticket has not been checked in</td>
+</tr>
+<tr>
+  <td>CHECKED_IN</td>
+  <td>Ticket has been checked in</td>
+</tr>
+<tr>
+  <td>CAUTION_ALREADY_CHECKED_IN</td>
+  <td>Ticket was already checked in and has been scanned again</td>
+</tr>
+<tr>
+  <td>INVALID_QR</td>
+  <td>QR format or content is invalid</td>
+</tr>
+<tr>
+  <td>NOT_FOUND</td>
+  <td>Code is valid in format but not found in the system</td>
+</tr>
+<tr>
+  <td>SERVER_ERROR</td>
+  <td>System failed to process check-in due to backend or dependency error</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="recommended-check-in-output-fields">Recommended Check-in Output Fields<a class="anchor" href="#recommended-check-in-output-fields">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>success</td>
+  <td>Whether the request was processed successfully</td>
+</tr>
+<tr>
+  <td>action</td>
+  <td>Lookup only, checked in, or caution</td>
+</tr>
+<tr>
+  <td>code</td>
+  <td>Ticket code</td>
+</tr>
+<tr>
+  <td>ticket</td>
+  <td>Ticket details</td>
+</tr>
+<tr>
+  <td>checkin_status</td>
+  <td>Current check-in status</td>
+</tr>
+<tr>
+  <td>checkin_count</td>
+  <td>Number of check-in attempts or successful check-ins</td>
+</tr>
+<tr>
+  <td>caution</td>
+  <td>Whether this scan should be treated as a caution state</td>
+</tr>
+<tr>
+  <td>message</td>
+  <td>Human-readable message for UI</td>
+</tr>
+<tr>
+  <td>error</td>
+  <td>Error object if applicable</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="acceptance-criteria-6">Acceptance Criteria<a class="anchor" href="#acceptance-criteria-6">#</a></h4>
+<p><strong>AC-011</strong></p>
+<p>Given an Operator scans a valid ticket that has not been checked in,<br />
+When the system processes the QR code,<br />
+Then the system updates the ticket to <code>CHECKED_IN</code> and shows attendee information.</p>
+<p><strong>AC-012</strong></p>
+<p>Given an Operator scans a ticket that was already checked in,<br />
+When the system processes the QR code,<br />
+Then the system returns a caution state and displays that the ticket has already been checked in once.</p>
+<p><strong>AC-013</strong></p>
+<p>Given an Admin scans a valid ticket,<br />
+When the system processes the QR code,<br />
+Then the system displays ticket information without updating check-in status.</p>
+<p><strong>AC-014</strong></p>
+<p>Given a QR code is invalid or not part of the system,<br />
+When the user scans it,<br />
+Then the system returns an appropriate 4xx error and does not update any ticket data.</p>
+<hr />
+<h2 id="14-data-requirements">14. Data Requirements<a class="anchor" href="#14-data-requirements">#</a></h2>
+<h3 id="141-ticket-data-schema">14.1 Ticket Data Schema<a class="anchor" href="#141-ticket-data-schema">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th style="text-align:right">Required</th>
+  <th>Type</th>
+  <th>Example</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CODE</td>
+  <td style="text-align:right">Yes</td>
+  <td>String</td>
+  <td><code>AB12CD34EF</code></td>
+  <td>Unique ticket code generated by system</td>
+</tr>
+<tr>
+  <td>TEN</td>
+  <td style="text-align:right">Yes</td>
+  <td>String</td>
+  <td><code>Nguyen Van A</code></td>
+  <td>Attendee full name</td>
+</tr>
+<tr>
+  <td>MSSV</td>
+  <td style="text-align:right">Yes</td>
+  <td>String</td>
+  <td><code>2253401010012</code></td>
+  <td>Student ID or unique attendee identifier</td>
+</tr>
+<tr>
+  <td>LOP</td>
+  <td style="text-align:right">Yes</td>
+  <td>String</td>
+  <td><code>QTKD45</code></td>
+  <td>Class or group</td>
+</tr>
+<tr>
+  <td>MAIL</td>
+  <td style="text-align:right">Yes</td>
+  <td>Email</td>
+  <td><code>a@example.com</code></td>
+  <td>Recipient email address</td>
+</tr>
+<tr>
+  <td>SDT</td>
+  <td style="text-align:right">No</td>
+  <td>String</td>
+  <td><code>0900000000</code></td>
+  <td>Phone number; should start with <code>0</code> when available</td>
+</tr>
+<tr>
+  <td>drive_link</td>
+  <td style="text-align:right">No</td>
+  <td>URL / Null</td>
+  <td>Google Drive URL</td>
+  <td>Link to ticket image file</td>
+</tr>
+<tr>
+  <td>TRANG_THAI</td>
+  <td style="text-align:right">Yes</td>
+  <td>Enum</td>
+  <td><code>Pending</code></td>
+  <td>Email sending status</td>
+</tr>
+<tr>
+  <td>TRANG_THAI_VE</td>
+  <td style="text-align:right">Yes</td>
+  <td>Enum</td>
+  <td><code>NOT_CHECKED_IN</code></td>
+  <td>Check-in status</td>
+</tr>
+<tr>
+  <td>CHECKIN_COUNT</td>
+  <td style="text-align:right">Yes</td>
+  <td>Integer</td>
+  <td><code>0</code></td>
+  <td>Number of check-in count or scan count depending on implementation</td>
+</tr>
+<tr>
+  <td>ERROR_REASON</td>
+  <td style="text-align:right">No</td>
+  <td>String</td>
+  <td><code>Invalid email</code></td>
+  <td>Optional reason when record is in error state</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="142-email-status-enum">14.2 Email Status Enum<a class="anchor" href="#142-email-status-enum">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Value</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pending</td>
+  <td>Email has not been sent successfully</td>
+</tr>
+<tr>
+  <td>Emails Sent</td>
+  <td>Email has been sent successfully</td>
+</tr>
+<tr>
+  <td>Error</td>
+  <td>Email cannot be sent or failed after retry</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="143-check-in-status-enum">14.3 Check-in Status Enum<a class="anchor" href="#143-check-in-status-enum">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Value</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NOT_CHECKED_IN</td>
+  <td>Initial state before attendee check-in</td>
+</tr>
+<tr>
+  <td>CHECKED_IN</td>
+  <td>Ticket has been checked in successfully</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="15-standardized-state-design">15. Standardized State Design<a class="anchor" href="#15-standardized-state-design">#</a></h2>
+<h3 id="151-global-state-model">15.1 Global State Model<a class="anchor" href="#151-global-state-model">#</a></h3>
+<p>All major user actions should follow a consistent state model:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>State</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Idle</td>
+  <td>No active operation</td>
+</tr>
+<tr>
+  <td>Validating</td>
+  <td>System is checking input or preconditions</td>
+</tr>
+<tr>
+  <td>Loading</td>
+  <td>System is fetching or preparing data</td>
+</tr>
+<tr>
+  <td>Processing</td>
+  <td>System is executing a business operation</td>
+</tr>
+<tr>
+  <td>Success</td>
+  <td>Operation completed successfully</td>
+</tr>
+<tr>
+  <td>Partial Success</td>
+  <td>Operation completed for some records but failed for others</td>
+</tr>
+<tr>
+  <td>Caution</td>
+  <td>Operation succeeded but requires user attention</td>
+</tr>
+<tr>
+  <td>Error</td>
+  <td>Operation failed</td>
+</tr>
+<tr>
+  <td>Session Expired</td>
+  <td>User must log in again</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="152-csv-upload-state">15.2 CSV Upload State<a class="anchor" href="#152-csv-upload-state">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>State</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Idle</td>
+  <td>No file selected</td>
+</tr>
+<tr>
+  <td>File Selected</td>
+  <td>Admin selected a CSV file</td>
+</tr>
+<tr>
+  <td>Validating</td>
+  <td>System validates file type, header, and row-level data</td>
+</tr>
+<tr>
+  <td>Processing</td>
+  <td>System generates codes, QR images, and ticket records</td>
+</tr>
+<tr>
+  <td>Partial Success</td>
+  <td>Valid rows are processed, invalid rows are reported</td>
+</tr>
+<tr>
+  <td>Success</td>
+  <td>All valid rows processed successfully</td>
+</tr>
+<tr>
+  <td>Error</td>
+  <td>File rejected or system-level processing failed</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="153-email-sending-state">15.3 Email Sending State<a class="anchor" href="#153-email-sending-state">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>State</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Loading Candidates</td>
+  <td>System loads pending email candidates</td>
+</tr>
+<tr>
+  <td>Validating Candidates</td>
+  <td>System validates email format and ticket image existence</td>
+</tr>
+<tr>
+  <td>Validation Error</td>
+  <td>Invalid email or missing ticket image found</td>
+</tr>
+<tr>
+  <td>Ready to Confirm</td>
+  <td>Candidate list is clean and confirmation modal is shown</td>
+</tr>
+<tr>
+  <td>Sending</td>
+  <td>System sends emails in batches</td>
+</tr>
+<tr>
+  <td>Retrying</td>
+  <td>System retries failed emails up to 2 times</td>
+</tr>
+<tr>
+  <td>Partial Success</td>
+  <td>Some emails sent, some failed</td>
+</tr>
+<tr>
+  <td>Success</td>
+  <td>All selected emails sent successfully</td>
+</tr>
+<tr>
+  <td>Error</td>
+  <td>System-level sending failure</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="154-check-in-state">15.4 Check-in State<a class="anchor" href="#154-check-in-state">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>State</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Camera Initializing</td>
+  <td>Browser camera is starting</td>
+</tr>
+<tr>
+  <td>Scanning</td>
+  <td>System is waiting for QR code</td>
+</tr>
+<tr>
+  <td>Checking</td>
+  <td>QR result is being validated</td>
+</tr>
+<tr>
+  <td>Checked In</td>
+  <td>Valid first check-in completed</td>
+</tr>
+<tr>
+  <td>Caution Already Checked In</td>
+  <td>Ticket was already checked in</td>
+</tr>
+<tr>
+  <td>View Only</td>
+  <td>Admin scanned ticket and only views information</td>
+</tr>
+<tr>
+  <td>Invalid QR</td>
+  <td>QR is not valid for this system</td>
+</tr>
+<tr>
+  <td>Not Found</td>
+  <td>QR code is valid in format but ticket does not exist</td>
+</tr>
+<tr>
+  <td>Session Expired</td>
+  <td>Operator must log in again</td>
+</tr>
+<tr>
+  <td>Server Error</td>
+  <td>Backend or dependency failure</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="16-edge-cases-and-expected-handling">16. Edge Cases and Expected Handling<a class="anchor" href="#16-edge-cases-and-expected-handling">#</a></h2>
+<h3 id="161-authentication-edge-cases">16.1 Authentication Edge Cases<a class="anchor" href="#161-authentication-edge-cases">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Edge Case</th>
+  <th>Expected Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Frontend shows logged-in state but backend session expired</td>
+  <td>Require login again</td>
+</tr>
+<tr>
+  <td>User logs out</td>
+  <td>Clear frontend state and server session</td>
+</tr>
+<tr>
+  <td>User accesses unauthorized route</td>
+  <td>Redirect to login or show access denied based on route policy</td>
+</tr>
+<tr>
+  <td>Operator session expires during check-in</td>
+  <td>Stop operation and require login again</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="162-csv-upload-edge-cases">16.2 CSV Upload Edge Cases<a class="anchor" href="#162-csv-upload-edge-cases">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Edge Case</th>
+  <th>Expected Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>File is not CSV</td>
+  <td>Reject file</td>
+</tr>
+<tr>
+  <td>Header is invalid</td>
+  <td>Reject file</td>
+</tr>
+<tr>
+  <td>Extra column exists</td>
+  <td>Reject file</td>
+</tr>
+<tr>
+  <td>Required field missing</td>
+  <td>Report row number and do not write row</td>
+</tr>
+<tr>
+  <td><code>SDT</code> missing</td>
+  <td>Allow row</td>
+</tr>
+<tr>
+  <td>Phone missing leading <code>0</code></td>
+  <td>Normalize phone number</td>
+</tr>
+<tr>
+  <td>Invalid email</td>
+  <td>Report row number and do not write row</td>
+</tr>
+<tr>
+  <td>Empty row</td>
+  <td>Ignore row</td>
+</tr>
+<tr>
+  <td>Duplicate MSSV</td>
+  <td>Report or reject based on uniqueness policy</td>
+</tr>
+<tr>
+  <td>Duplicate email</td>
+  <td>Allow</td>
+</tr>
+<tr>
+  <td>Vietnamese encoding issue</td>
+  <td>Report affected row or file-level encoding issue</td>
+</tr>
+<tr>
+  <td>Ticket template missing</td>
+  <td>Stop process and show missing template error</td>
+</tr>
+<tr>
+  <td>Google Drive upload fails</td>
+  <td>Retry from failed part, skip affected file if still failing, report error</td>
+</tr>
+<tr>
+  <td>Partial success</td>
+  <td>Write only valid records and report failed rows</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="163-check-in-edge-cases">16.3 Check-in Edge Cases<a class="anchor" href="#163-check-in-edge-cases">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Edge Case</th>
+  <th>Expected Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>QR not valid for system</td>
+  <td>Return invalid QR error</td>
+</tr>
+<tr>
+  <td>Ticket code not found</td>
+  <td>Return 404</td>
+</tr>
+<tr>
+  <td>QR scanned repeatedly</td>
+  <td>Prevent callback spam and show caution when already checked in</td>
+</tr>
+<tr>
+  <td>Ticket already checked in</td>
+  <td>Return caution flag</td>
+</tr>
+<tr>
+  <td>Admin scans ticket</td>
+  <td>Show ticket info only</td>
+</tr>
+<tr>
+  <td>Operator session expired</td>
+  <td>Require login again</td>
+</tr>
+<tr>
+  <td>Google Sheet timeout</td>
+  <td>Return fallback error immediately</td>
+</tr>
+<tr>
+  <td>Cache outdated</td>
+  <td>Renew ticket list every 2 minutes</td>
+</tr>
+<tr>
+  <td>Backend 5xx error</td>
+  <td>Stop flow and show clear error</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="164-email-edge-cases">16.4 Email Edge Cases<a class="anchor" href="#164-email-edge-cases">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Edge Case</th>
+  <th>Expected Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Invalid email format</td>
+  <td>Show validation error before confirmation</td>
+</tr>
+<tr>
+  <td>Missing ticket image</td>
+  <td>Show error and prevent sending affected email</td>
+</tr>
+<tr>
+  <td>Ticket does not exist</td>
+  <td>Report missing ticket</td>
+</tr>
+<tr>
+  <td>SMTP login fails</td>
+  <td>Show system error</td>
+</tr>
+<tr>
+  <td>Some emails fail</td>
+  <td>Retry up to 2 times</td>
+</tr>
+<tr>
+  <td>Email still fails after retries</td>
+  <td>Report failed list and update status based on final policy</td>
+</tr>
+<tr>
+  <td>Email sent successfully but sheet update fails</td>
+  <td>Report inconsistency and flag for admin review</td>
+</tr>
+<tr>
+  <td>Email already sent</td>
+  <td>Do not send again unless manually retried</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="17-non-functional-requirements">17. Non-Functional Requirements<a class="anchor" href="#17-non-functional-requirements">#</a></h2>
+<h3 id="171-performance">17.1 Performance<a class="anchor" href="#171-performance">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Attendee capacity</td>
+  <td>System should support fewer than 500 attendees per event</td>
+</tr>
+<tr>
+  <td>Check-in speed</td>
+  <td>Check-in should be as fast as possible while maintaining correctness</td>
+</tr>
+<tr>
+  <td>Email sending</td>
+  <td>Email sending should support batch processing and retry handling</td>
+</tr>
+<tr>
+  <td>CSV processing</td>
+  <td>CSV import should complete reliably for event-scale datasets</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="172-reliability">17.2 Reliability<a class="anchor" href="#172-reliability">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Correctness first</td>
+  <td>Ticket status must not be incorrectly updated</td>
+</tr>
+<tr>
+  <td>Partial failure handling</td>
+  <td>System must report failed rows/emails clearly</td>
+</tr>
+<tr>
+  <td>Retry handling</td>
+  <td>Email sending and Drive upload should retry where appropriate</td>
+</tr>
+<tr>
+  <td>Session handling</td>
+  <td>Expired sessions must be detected and handled clearly</td>
+</tr>
+<tr>
+  <td>Operational recovery</td>
+  <td>Admin should be able to retry failed imports or email sending manually</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="173-security">17.3 Security<a class="anchor" href="#173-security">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>HTTPS</td>
+  <td>Production deployment must use HTTPS</td>
+</tr>
+<tr>
+  <td>Role-based access</td>
+  <td>System must enforce permissions by role</td>
+</tr>
+<tr>
+  <td>Credential protection</td>
+  <td>Secrets and service credentials must not be exposed publicly</td>
+</tr>
+<tr>
+  <td>Session protection</td>
+  <td>Logout must clear session; expired session requires login</td>
+</tr>
+<tr>
+  <td>Password security</td>
+  <td>Password hashing should be implemented as a future hardening measure if not currently available</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="174-usability">17.4 Usability<a class="anchor" href="#174-usability">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Operator simplicity</td>
+  <td>Operator should complete check-in with minimal clicks</td>
+</tr>
+<tr>
+  <td>Clear visual feedback</td>
+  <td>Success, caution, and error states must be visually distinct</td>
+</tr>
+<tr>
+  <td>Admin clarity</td>
+  <td>Admin should see exact CSV row errors and failed email lists</td>
+</tr>
+<tr>
+  <td>Recovery support</td>
+  <td>Admin should understand what to fix and retry</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="175-deployment">17.5 Deployment<a class="anchor" href="#175-deployment">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Deployment model</td>
+  <td>Docker-based deployment</td>
+</tr>
+<tr>
+  <td>Hosting</td>
+  <td>VPS deployment</td>
+</tr>
+<tr>
+  <td>Protocol</td>
+  <td>HTTPS required</td>
+</tr>
+<tr>
+  <td>Ports</td>
+  <td>Frontend and backend may not use default ports</td>
+</tr>
+<tr>
+  <td>Environment configuration</td>
+  <td>All deployment-specific values should be configurable through environment variables</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="18-acceptance-criteria-summary">18. Acceptance Criteria Summary<a class="anchor" href="#18-acceptance-criteria-summary">#</a></h2>
+<h3 id="181-given-when-then-summary">18.1 Given / When / Then Summary<a class="anchor" href="#181-given-when-then-summary">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Given</th>
+  <th>When</th>
+  <th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AC-001</td>
+  <td>Valid user credentials</td>
+  <td>User logs in</td>
+  <td>User is authenticated and redirected by role</td>
+</tr>
+<tr>
+  <td>AC-002</td>
+  <td>Expired session</td>
+  <td>User accesses protected page</td>
+  <td>User is required to log in again</td>
+</tr>
+<tr>
+  <td>AC-003</td>
+  <td>Admin logged in</td>
+  <td>Admin opens dashboard</td>
+  <td>Dashboard metrics are displayed</td>
+</tr>
+<tr>
+  <td>AC-004</td>
+  <td>Operator logged in</td>
+  <td>Operator opens ticket list</td>
+  <td>Operator can view tickets but cannot upload/send/edit/delete</td>
+</tr>
+<tr>
+  <td>AC-005</td>
+  <td>Valid CSV</td>
+  <td>Admin uploads file</td>
+  <td>Tickets are generated and valid rows are saved</td>
+</tr>
+<tr>
+  <td>AC-006</td>
+  <td>CSV row missing required data</td>
+  <td>Admin uploads file</td>
+  <td>Invalid row is rejected and row number is reported</td>
+</tr>
+<tr>
+  <td>AC-007</td>
+  <td>Phone missing leading zero</td>
+  <td>CSV is processed</td>
+  <td>Phone is normalized to start with zero</td>
+</tr>
+<tr>
+  <td>AC-008</td>
+  <td>Valid pending emails</td>
+  <td>Admin confirms sending</td>
+  <td>Emails are sent and status becomes <code>Emails Sent</code></td>
+</tr>
+<tr>
+  <td>AC-009</td>
+  <td>Invalid email exists</td>
+  <td>Admin opens email modal</td>
+  <td>Invalid email is shown before sending</td>
+</tr>
+<tr>
+  <td>AC-010</td>
+  <td>Email sending fails</td>
+  <td>System retries twice</td>
+  <td>Failed email remains reportable and not falsely marked sent</td>
+</tr>
+<tr>
+  <td>AC-011</td>
+  <td>Operator scans valid unchecked ticket</td>
+  <td>QR is processed</td>
+  <td>Ticket becomes <code>CHECKED_IN</code></td>
+</tr>
+<tr>
+  <td>AC-012</td>
+  <td>Operator scans checked-in ticket</td>
+  <td>QR is processed</td>
+  <td>Caution state is returned</td>
+</tr>
+<tr>
+  <td>AC-013</td>
+  <td>Admin scans ticket</td>
+  <td>QR is processed</td>
+  <td>Ticket info is shown without check-in update</td>
+</tr>
+<tr>
+  <td>AC-014</td>
+  <td>Invalid QR scanned</td>
+  <td>QR is processed</td>
+  <td>System returns appropriate 4xx error</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="19-business-test-case-table">19. Business Test Case Table<a class="anchor" href="#19-business-test-case-table">#</a></h2>
+<h3 id="191-authentication">19.1 Authentication<a class="anchor" href="#191-authentication">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Test Case ID</th>
+  <th>Scenario</th>
+  <th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TC-AUTH-001</td>
+  <td>Admin logs in with valid credentials</td>
+  <td>Redirect to Admin Dashboard</td>
+</tr>
+<tr>
+  <td>TC-AUTH-002</td>
+  <td>Operator logs in with valid credentials</td>
+  <td>Redirect to Check-in page</td>
+</tr>
+<tr>
+  <td>TC-AUTH-003</td>
+  <td>User enters wrong password</td>
+  <td>Show login error</td>
+</tr>
+<tr>
+  <td>TC-AUTH-004</td>
+  <td>Session expires during operation</td>
+  <td>Redirect to login</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="192-csv-upload">19.2 CSV Upload<a class="anchor" href="#192-csv-upload">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Test Case ID</th>
+  <th>Scenario</th>
+  <th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TC-CSV-001</td>
+  <td>Upload valid CSV</td>
+  <td>Valid tickets are generated</td>
+</tr>
+<tr>
+  <td>TC-CSV-002</td>
+  <td>Upload non-CSV file</td>
+  <td>File is rejected</td>
+</tr>
+<tr>
+  <td>TC-CSV-003</td>
+  <td>CSV has wrong header</td>
+  <td>File is rejected</td>
+</tr>
+<tr>
+  <td>TC-CSV-004</td>
+  <td>CSV has extra column</td>
+  <td>File is rejected</td>
+</tr>
+<tr>
+  <td>TC-CSV-005</td>
+  <td>Required field missing</td>
+  <td>Invalid row is reported and not written</td>
+</tr>
+<tr>
+  <td>TC-CSV-006</td>
+  <td><code>SDT</code> missing</td>
+  <td>Row is still accepted</td>
+</tr>
+<tr>
+  <td>TC-CSV-007</td>
+  <td>Phone missing leading <code>0</code></td>
+  <td>Phone is normalized</td>
+</tr>
+<tr>
+  <td>TC-CSV-008</td>
+  <td>Invalid email</td>
+  <td>Row number is reported</td>
+</tr>
+<tr>
+  <td>TC-CSV-009</td>
+  <td>Ticket template missing</td>
+  <td>Process stops with template error</td>
+</tr>
+<tr>
+  <td>TC-CSV-010</td>
+  <td>Some Drive uploads fail</td>
+  <td>Failed files are reported after retry</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="193-email-sending">19.3 Email Sending<a class="anchor" href="#193-email-sending">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Test Case ID</th>
+  <th>Scenario</th>
+  <th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TC-EMAIL-001</td>
+  <td>Load pending emails</td>
+  <td>Candidate list is shown</td>
+</tr>
+<tr>
+  <td>TC-EMAIL-002</td>
+  <td>Candidate has invalid email</td>
+  <td>Validation warning is shown</td>
+</tr>
+<tr>
+  <td>TC-EMAIL-003</td>
+  <td>Ticket image is missing</td>
+  <td>Candidate is blocked from sending</td>
+</tr>
+<tr>
+  <td>TC-EMAIL-004</td>
+  <td>All emails sent successfully</td>
+  <td>Status updates to <code>Emails Sent</code></td>
+</tr>
+<tr>
+  <td>TC-EMAIL-005</td>
+  <td>Some emails fail</td>
+  <td>System retries twice and reports failed list</td>
+</tr>
+<tr>
+  <td>TC-EMAIL-006</td>
+  <td>Email already sent</td>
+  <td>Email is not resent by default</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="194-check-in">19.4 Check-in<a class="anchor" href="#194-check-in">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Test Case ID</th>
+  <th>Scenario</th>
+  <th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TC-CHECKIN-001</td>
+  <td>Operator scans valid unchecked ticket</td>
+  <td>Ticket status becomes <code>CHECKED_IN</code></td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-002</td>
+  <td>Operator scans already checked-in ticket</td>
+  <td>Caution state is shown</td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-003</td>
+  <td>Admin scans valid ticket</td>
+  <td>Ticket info is shown only</td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-004</td>
+  <td>QR does not belong to system</td>
+  <td>Invalid QR error is shown</td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-005</td>
+  <td>Ticket code not found</td>
+  <td>404 not found is shown</td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-006</td>
+  <td>Operator session expires</td>
+  <td>Login is required</td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-007</td>
+  <td>Backend fails</td>
+  <td>5xx fallback error is shown</td>
+</tr>
+<tr>
+  <td>TC-CHECKIN-008</td>
+  <td>QR scanned repeatedly</td>
+  <td>Duplicate callback is controlled and no incorrect update occurs</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="20-future-enhancements">20. Future Enhancements<a class="anchor" href="#20-future-enhancements">#</a></h2>
+<p>The following items are recommended for future development and can be prioritized after the core system is stable.</p>
+<h3 id="201-product-enhancements">20.1 Product Enhancements<a class="anchor" href="#201-product-enhancements">#</a></h3>
+<ul>
+<li>Super Admin ticket edit and delete UI</li>
+<li>Public registration form</li>
+<li>Ticket resend function</li>
+<li>Manual check-in by code input</li>
+<li>Export CSV</li>
+<li>Real pagination and server-side filtering</li>
+<li>Multi-event support</li>
+<li>Attendee self-service portal</li>
+<li>Payment integration</li>
+<li>Seat management</li>
+</ul>
+<h3 id="202-technical-enhancements">20.2 Technical Enhancements<a class="anchor" href="#202-technical-enhancements">#</a></h3>
+<ul>
+<li>Replace Google Sheets with a relational database when scale increases</li>
+<li>Add backend dashboard summary endpoint</li>
+<li>Add background worker for email sending</li>
+<li>Add queue-based email processing</li>
+<li>Add full audit log</li>
+<li>Add automated test suite</li>
+<li>Add CI/CD pipeline</li>
+<li>Standardize API response format</li>
+<li>Remove hardcoded sheet columns</li>
+<li>Implement password hashing</li>
+<li>Add CSRF protection if cookie-based auth remains</li>
+<li>Add centralized error handling</li>
+<li>Add observability and monitoring</li>
+</ul>
+<h3 id="203-deployment-enhancements">20.3 Deployment Enhancements<a class="anchor" href="#203-deployment-enhancements">#</a></h3>
+<ul>
+<li>Docker Compose setup for frontend and backend</li>
+<li>Nginx reverse proxy</li>
+<li>HTTPS certificate automation</li>
+<li><code>.env.example</code> file</li>
+<li>Secret management process</li>
+<li>Production logging strategy</li>
+<li>Backup and recovery plan for ticket data</li>
+</ul>
+<hr />
+<h2 id="21-risks-and-mitigation">21. Risks and Mitigation<a class="anchor" href="#21-risks-and-mitigation">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Risk</th>
+  <th>Impact</th>
+  <th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Google Sheets API latency</td>
+  <td>Slower check-in or stale data</td>
+  <td>Cache ticket list and renew every 2 minutes</td>
+</tr>
+<tr>
+  <td>Local ticket image missing</td>
+  <td>Email cannot be sent</td>
+  <td>Validate ticket image before sending</td>
+</tr>
+<tr>
+  <td>Duplicate scan at venue</td>
+  <td>Confusing attendee validation</td>
+  <td>Use caution state and check-in count</td>
+</tr>
+<tr>
+  <td>Expired session during check-in</td>
+  <td>Operator cannot continue</td>
+  <td>Redirect to login immediately</td>
+</tr>
+<tr>
+  <td>Invalid CSV data</td>
+  <td>Incorrect ticket records</td>
+  <td>Strict validation and row-level error report</td>
+</tr>
+<tr>
+  <td>SMTP sending limits</td>
+  <td>Email batch failure</td>
+  <td>Batch sending and report failed emails</td>
+</tr>
+<tr>
+  <td>Credential exposure</td>
+  <td>Security incident</td>
+  <td>Move secrets to environment variables and rotate credentials</td>
+</tr>
+<tr>
+  <td>Hardcoded sheet structure</td>
+  <td>Fragile data handling</td>
+  <td>Future enhancement: header-based column mapping</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="22-open-questions">22. Open Questions<a class="anchor" href="#22-open-questions">#</a></h2>
+<p>The following questions should be clarified before converting this BRD into a full SRS or development backlog.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>OQ-001</td>
+  <td>Should <code>CHECKIN_COUNT</code> count every scan attempt or only successful first check-in?</td>
+</tr>
+<tr>
+  <td>OQ-002</td>
+  <td>Should duplicate <code>MSSV</code> be blocked strictly, or only warned for admin review?</td>
+</tr>
+<tr>
+  <td>OQ-003</td>
+  <td>Should final failed emails remain <code>Pending</code> or become <code>Error</code> after retry exhaustion?</td>
+</tr>
+<tr>
+  <td>OQ-004</td>
+  <td>Should Admin be technically blocked from updating check-in, or only restricted by business convention?</td>
+</tr>
+<tr>
+  <td>OQ-005</td>
+  <td>Should Google Drive upload failure block ticket creation or only affect email readiness?</td>
+</tr>
+<tr>
+  <td>OQ-006</td>
+  <td>Should ticket edit/delete be implemented in the first production release or future release?</td>
+</tr>
+<tr>
+  <td>OQ-007</td>
+  <td>Should the system support manual check-in by ticket code when camera fails?</td>
+</tr>
+<tr>
+  <td>OQ-008</td>
+  <td>Should email existence validation use only format validation or integrate with a verification service?</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="23-conclusion">23. Conclusion<a class="anchor" href="#23-conclusion">#</a></h2>
+<p>Ticketin is a lightweight but practical event ticketing and check-in system that solves a real operational problem: managing event attendees, distributing QR tickets, and validating attendance efficiently at the venue.</p>
+<p>The system is intentionally designed around a simple operational stack using React, Flask, Google Sheets, Google Drive, and Gmail SMTP. This makes it fast to deploy and easy for non-technical event operators to inspect data, while still supporting clear role-based workflows and event-day reliability.</p>
+<p>From a product and business analysis perspective, Ticketin demonstrates:</p>
+<ul>
+<li>Requirement analysis for a real event operation workflow.</li>
+<li>Role-based access design.</li>
+<li>CSV validation and data quality handling.</li>
+<li>State-driven UI behavior.</li>
+<li>QR-based check-in logic.</li>
+<li>Error and edge case design.</li>
+<li>Operational trade-off analysis.</li>
+<li>Future-ready improvement planning.</li>
+</ul>
+<p>This BRD can be used as a foundation for a more technical SRS, API specification, user story backlog, test plan, or implementation roadmap.</p>
+
+      </article>
+    </main>
+  </div>
+</body>
+</html>
